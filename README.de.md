@@ -52,6 +52,25 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 - Die Entladegrenze gilt unabhängig davon, ob der Backup-Ausgang ein- oder ausgeschaltet ist.
 - Fehlerbehebungen für den Betrieb mit mehreren Packs und für die Kalibrierung.
 
+## Wie schnell sind die Modbus-Abfragen?
+
+Gemessen in Home Assistant am 11.12.2026 an zwei Venus D, einer mit dem alten Zeitverhalten, einer mit dem
+schnelleren Modbus TCP und dem Spiegelblock samt Cache-Proxy:
+
+| | 1 Integration, vorher | 1 Integration, nachher | 2 Integrationen, vorher | 2 Integrationen, nachher |
+|---|---|---|---|---|
+| Control-Firmware | 901.0 | 901.3 + Proxy-Cache | 901.0 | 901.3 + Proxy-Cache |
+| Antwort an den Client, Median | 54 ms | **0 ms** | 22 ms | **0 ms** |
+| Antwort an den Client, 95 % | 69 ms | **1 ms** | 218 ms | **9 ms** |
+| Längste Antwort | 70 ms | **31 ms** | 220 ms | **178 ms** |
+| Gelesene Register vom Speicher je Sekunde | 12 | **121** | 15 | **234** |
+| Wartezeit auf den Speicher | 9,1 % | **2,4 %** | 29,9 % | **2,9 %** |
+| Fehler und Warnungen | 0 | 0 | 0 | 0 |
+
+901.0 ist bereits eine Custom-Version, antwortet aber noch mit dem Zeitverhalten der Original-Firmware. Ein Vergleich
+mit der unveränderten Original-Firmware wurde nicht gemessen. Die Zahlen stammen von zwei verschiedenen Geräten und
+hängen von Netzwerk und Abfrageintervallen ab.
+
 ## Warnung: Überschusseinspeisung bei viel PV-Leistung
 
 > [!CAUTION]

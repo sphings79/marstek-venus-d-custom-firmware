@@ -51,6 +51,25 @@ Modbus on the LAN port.**
 - The discharge floor applies no matter whether the backup output is on or off.
 - Fixes for multi-pack operation and for the calibration.
 
+## How fast are the Modbus reads?
+
+Measured in Home Assistant on 11 December 2026 on two Venus D, one with the old timing and one with the faster Modbus
+TCP and the mirror block plus the caching proxy:
+
+| | 1 integration, before | 1 integration, after | 2 integrations, before | 2 integrations, after |
+|---|---|---|---|---|
+| Control firmware | 901.0 | 901.3 + proxy cache | 901.0 | 901.3 + proxy cache |
+| Answer to the client, median | 54 ms | **0 ms** | 22 ms | **0 ms** |
+| Answer to the client, 95 % | 69 ms | **1 ms** | 218 ms | **9 ms** |
+| Longest answer | 70 ms | **31 ms** | 220 ms | **178 ms** |
+| Registers read from the battery per second | 12 | **121** | 15 | **234** |
+| Time spent waiting for the battery | 9.1 % | **2.4 %** | 29.9 % | **2.9 %** |
+| Errors and warnings | 0 | 0 | 0 | 0 |
+
+901.0 is already a custom build, but it still answers with the timing of the original firmware. A comparison with the
+untouched original firmware has not been measured. The numbers come from two different devices and depend on your
+network and polling settings.
+
 ## Warning: surplus feed-in with a lot of PV power
 
 > [!CAUTION]
