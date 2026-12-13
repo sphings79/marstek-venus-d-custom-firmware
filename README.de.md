@@ -1,0 +1,129 @@
+<img src="docs/images/social-preview.svg" alt="Custom-Firmware für den Marstek Venus D: lokale Steuerung über Home Assistant und Modbus TCP, ohne Cloud" width="100%">
+
+[English](README.md) · **Deutsch**
+
+# Marstek Venus D Custom-Firmware: lokal steuern mit Home Assistant und Modbus TCP, ohne Cloud
+
+**Eine veränderte Firmware für den Batteriespeicher Marstek Venus D (VNSD), ausgelegt auf die Zusammenarbeit mit
+Home Assistant und Modbus über den LAN-Anschluss.**
+
+> [!IMPORTANT]
+> **Das Patch-Skript ist noch nicht veröffentlicht.** Es folgt, sobald die Versionen am Gerät getestet sind und als
+> stabil gelten (Control 902, Micro 802, BMS 702).
+
+> [!WARNING]
+> - **Alle Cloud-Funktionen sind entfernt.** Keine Marstek-Cloud, kein MQTT, keine HTTP-Dienste, keine Updates von
+>   Marstek. Wer die Cloud weiter nutzen will, darf diese Firmware nicht installieren.
+> - **Die Garantie erlischt** mit dem Flashen.
+> - **Kein Bezug zu Marstek.** Das ist ein privates Projekt, vom Hersteller weder unterstützt noch freigegeben.
+> - **Nutzung auf eigenes Risiko.** Ein falscher oder abgebrochener Flash kann das Gerät unbrauchbar machen.
+
+## Inhalt
+
+[Was ändert sich?](#was-ändert-die-custom-firmware) · [Warnung Überschusseinspeisung](#warnung-überschusseinspeisung-bei-viel-pv-leistung) ·
+[Funktionsweise](#wie-funktioniert-es) · [Reihenfolge](#in-welcher-reihenfolge-wird-geflasht) ·
+[Zurück zum Original](#wie-komme-ich-zur-original-firmware-zurück) · [Home Assistant](#was-brauche-ich-in-home-assistant) · [FAQ](#faq)
+
+## Was ändert die Custom-Firmware?
+
+**Control (Steuerplatine)**
+
+- Ohne Cloud: Cloud-, MQTT- und HTTP-Funktionen sind entfernt. Bluetooth bleibt.
+- Entladetiefe bis 95 % einstellbar (5 % Rest), dazu einstellbar, ab wann wieder entladen wird.
+- Bei mehreren Packs richtet sich der Entladestopp nach dem vollsten Pack statt nach dem Durchschnitt.
+- Dritter Modus der Überschusseinspeisung: erst Haus, dann Akku, der Rest ins Netz, bei jedem Ladestand.
+- PV-Leistungsgrenze per Modbus einstellbar.
+- Kalibrierungsladung, die ein Pack nach dem anderen auf 100 % lädt.
+- Der RS485-Steuermodus übersteht einen Neustart.
+- Viele zusätzliche Modbus-Register, schnelleres Modbus TCP und ein kompakter Spiegelblock für schnelles Abfragen.
+- Mehrere Fehler der Original-Firmware behoben, darunter Abfragen, die die Modbus-Verbindung hängen ließen oder
+  beendeten.
+
+**BMS (in jedem Akkupack)**
+
+- Die Zwangsladung richtet sich nach der niedrigsten Zellspannung (unter 2,70 V, unter 0 °C unter 2,60 V, für 60 s)
+  statt nach einem geschätzten Ladestand.
+- Kein pauschaler Standby-Abzug vom Ladestand mehr; er wird in jeder Ruhestunde aus der Zellspannung neu berechnet,
+  wo die Spannung das zulässt.
+- Schwellen an die 5 % Rest angepasst, Unterstützung für die Kalibrierungsladung.
+
+**Micro (Wechselrichterplatine)**
+
+- Die Entladegrenze gilt unabhängig davon, ob der Backup-Ausgang ein- oder ausgeschaltet ist.
+- Fehlerbehebungen für den Betrieb mit mehreren Packs und für die Kalibrierung.
+
+## Warnung: Überschusseinspeisung bei viel PV-Leistung
+
+> [!CAUTION]
+> Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund **75 A** möglich. **Das ist ungetestet.**
+> Wir empfehlen, die PV-Leistung auf **2800 W** zu begrenzen (Modbus-Register 48008).
+
+## Wie funktioniert es?
+
+Das Skript nimmt die **Original-Firmware-Dateien** deines Geräts, prüft ihre SHA-256-Prüfsumme, ändert die nötigen
+Bytes und prüft das Ergebnis erneut. Gleiche Eingabe ergibt immer die gleiche Ausgabe. **In diesem Repository liegt
+keine Firmware.**
+
+| Komponente | Benötigte Originalversion | Wird zu |
+|---|---|---|
+| BMS | 118 | 702 |
+| Control | 149 | 902 |
+| Micro | 116 | 802 |
+
+Die Originaldateien gibt es im
+[Marstek-Firmware-Archiv](https://github.com/sphings79/marstek-firmware-archiv) (Modell `VNSD-0`).
+
+Das Projekt ist **nur für den Venus D (VNSD)**. Die Dateien nicht auf einen Venus A, C oder E flashen.
+
+## In welcher Reihenfolge wird geflasht?
+
+**Alle drei Teile müssen installiert werden**, genau in dieser Reihenfolge:
+
+**1. BMS → 2. Control → 3. Micro**
+
+Bei mehreren Akkupacks braucht jedes Pack dieselbe BMS-Version. Solange die Versionen abweichen, können Laden und
+Entladen blockiert sein.
+
+Geflasht wird per Bluetooth mit [Marstek BLE Control](https://sphings-dev.de/marstek/control/) in Chrome, Edge oder
+Bluefy ([Quellcode](https://github.com/sphings79/marstek-ble-control)).
+
+## Wie komme ich zur Original-Firmware zurück?
+
+Die Originaldateien aus dem [Firmware-Archiv](https://github.com/sphings79/marstek-firmware-archiv) auf demselben Weg
+und in derselben Reihenfolge flashen: **BMS → Control → Micro**. Die Garantie kommt damit nicht zurück.
+
+## Was brauche ich in Home Assistant?
+
+- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.1.x oder neuer**, um alle Funktionen
+  zu nutzen. 4.1 ist derzeit eine Beta.
+- Den Speicher per **LAN-Kabel** angeschlossen.
+- **Mehr als eine Verbindung zum Speicher**, zum Beispiel zwei Home-Assistant-Integrationen? Dafür gibt es den
+  [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). Er teilt einen
+  Speicher unter mehreren Clients auf und beantwortet die meisten Abfragen aus seinem Cache.
+
+## FAQ
+
+**Funktioniert die Marstek-App noch?** Alles, was die Cloud braucht, nicht. Bluetooth bleibt.
+
+**Bekomme ich noch Firmware-Updates von Marstek?** Nein. Ein Original-Update entfernt die Änderungen.
+
+**Ist die Firmware stabil?** Noch nicht. Sie läuft als Beta; stabile Versionen folgen nach den Tests.
+
+**Darf ich sie gewerblich einsetzen?** Nein. Siehe Lizenz.
+
+## Unterstützen
+
+Wenn dir das Projekt hilft, freue ich mich über einen Stern auf GitHub, oder du
+[spendierst mir einen Kaffee](https://buymeacoffee.com/sphings).
+
+<a href="https://buymeacoffee.com/sphings"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-sphings-FFC107?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+
+## Lizenz
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): frei für private und andere nicht gewerbliche Nutzung, **keine
+kommerzielle Nutzung**. Die Lizenz gilt nur für die Arbeit in diesem Repository. Die Firmware selbst gehört dem
+Hersteller und ist nicht enthalten. „Marstek" und „Venus" sind Marken ihres Inhabers und dienen nur zur Beschreibung
+der Hardware.
+
+<sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · lokale steuerung · ohne cloud ·
+batteriespeicher · solarspeicher · balkonkraftwerk · überschusseinspeisung · entladetiefe</sub>

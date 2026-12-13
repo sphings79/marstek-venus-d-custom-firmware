@@ -1,0 +1,128 @@
+<img src="docs/images/social-preview.svg" alt="Custom firmware for the Marstek Venus D: local control via Home Assistant and Modbus TCP, without the cloud" width="100%">
+
+**English** · [Deutsch](README.de.md)
+
+# Marstek Venus D custom firmware: local control with Home Assistant and Modbus TCP, no cloud
+
+**A modified firmware for the Marstek Venus D battery storage (VNSD) that is built to work with Home Assistant over
+Modbus on the LAN port.**
+
+> [!IMPORTANT]
+> **The patch script is not released yet.** It will follow once the builds have been tested on real hardware and are
+> marked as stable (Control 902, Micro 802, BMS 702).
+
+> [!WARNING]
+> - **All cloud functions are removed.** No Marstek cloud, no MQTT, no HTTP services, no updates from Marstek. If you
+>   want to keep using the cloud features, do not install this firmware.
+> - **Your warranty is void** once you flash it.
+> - **Not affiliated with Marstek.** This is a private project, not endorsed or supported by the manufacturer.
+> - **Use at your own risk.** A wrong or interrupted flash can leave the device unusable.
+
+## Contents
+
+[What changes?](#what-does-the-custom-firmware-change) · [Surplus feed-in warning](#warning-surplus-feed-in-with-a-lot-of-pv-power) ·
+[How it works](#how-does-it-work) · [Installation order](#which-order-do-i-have-to-flash-in) ·
+[Back to original](#how-do-i-get-back-to-the-original-firmware) · [Home Assistant](#what-do-i-need-in-home-assistant) · [FAQ](#faq)
+
+## What does the custom firmware change?
+
+**Control (the energy management board)**
+
+- No cloud: cloud, MQTT and HTTP functions are removed. Bluetooth stays.
+- Depth of discharge adjustable up to 95 % (5 % floor), with an adjustable point at which discharging is allowed again.
+- With several battery packs, the discharge stop follows the fullest pack instead of the average.
+- A third surplus feed-in mode: house first, then battery, the rest goes to the grid at any state of charge.
+- A PV power limit that can be set over Modbus.
+- A calibration charge that fills one pack after the other to 100 %.
+- The RS485 control mode survives a restart.
+- Many additional Modbus registers, faster Modbus TCP and a compact mirror block for fast polling.
+- Fixes for several faults of the original firmware, among them requests that hung or dropped the Modbus connection.
+
+**BMS (in every battery pack)**
+
+- The forced charge is triggered by the lowest cell voltage (below 2.70 V, below 2.60 V under 0 °C, for 60 s) instead
+  of an estimated state of charge.
+- No fixed standby deduction from the state of charge; it is recalculated from the cell voltage during every idle hour
+  where the voltage allows it.
+- Thresholds matched to the 5 % floor, and support for the calibration charge.
+
+**Micro (the inverter board)**
+
+- The discharge floor applies no matter whether the backup output is on or off.
+- Fixes for multi-pack operation and for the calibration.
+
+## Warning: surplus feed-in with a lot of PV power
+
+> [!CAUTION]
+> With surplus feed-in and the full 4000 W of PV, currents of about **75 A** are possible. **This is untested.**
+> We recommend limiting the PV power to **2800 W** (Modbus register 48008).
+
+## How does it work?
+
+The script takes the **original firmware files** of your device, checks their SHA-256 checksum, changes the necessary
+bytes and checks the result again. The same input always gives the same output. **No firmware is included in this
+repository.**
+
+| Component | Original version needed | Becomes |
+|---|---|---|
+| BMS | 118 | 702 |
+| Control | 149 | 902 |
+| Micro | 116 | 802 |
+
+The original files are available in the
+[Marstek firmware archive](https://github.com/sphings79/marstek-firmware-archiv) (model `VNSD-0`).
+
+This project is **for the Venus D (VNSD) only**. Do not flash these files to a Venus A, C or E.
+
+## Which order do I have to flash in?
+
+**All three parts must be installed**, in exactly this order:
+
+**1. BMS → 2. Control → 3. Micro**
+
+With several battery packs, every pack needs the same BMS version. Charging and discharging may be blocked while the
+versions differ.
+
+Flashing is done over Bluetooth with [Marstek BLE Control](https://sphings-dev.de/marstek/control/) in Chrome, Edge or
+Bluefy ([source](https://github.com/sphings79/marstek-ble-control)).
+
+## How do I get back to the original firmware?
+
+Flash the original files from the [firmware archive](https://github.com/sphings79/marstek-firmware-archiv) the same
+way and in the same order: **BMS → Control → Micro**. Getting the original firmware back does not give you the
+warranty back.
+
+## What do I need in Home Assistant?
+
+- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.1.x or newer** to use all functions.
+  4.1 is currently a beta.
+- The battery connected by **LAN cable**.
+- **More than one connection to the battery**, for example two Home Assistant integrations? Use the
+  [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). It lets several
+  clients share one battery and answers most reads from its cache.
+
+## FAQ
+
+**Does the Marstek app still work?** Everything that needs the cloud does not. Bluetooth remains.
+
+**Do I still get firmware updates from Marstek?** No. Installing an original update removes the changes.
+
+**Is the firmware stable?** Not yet. It runs as a beta; stable releases follow after testing.
+
+**May I use it commercially?** No. See the license.
+
+## Support
+
+If the project helps you, a star on GitHub is appreciated, and you can
+[buy me a coffee](https://buymeacoffee.com/sphings).
+
+<a href="https://buymeacoffee.com/sphings"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-sphings-FFC107?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for private and other non-commercial use, **no commercial use**.
+The license covers the work in this repository only. The firmware itself belongs to its manufacturer and is not part
+of it. "Marstek" and "Venus" are trademarks of their respective owner and are used only to describe the hardware.
+
+<sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · local control · without cloud ·
+battery storage · solar storage · balcony power plant · surplus feed-in · depth of discharge</sub>
