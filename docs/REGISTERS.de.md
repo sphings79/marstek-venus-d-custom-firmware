@@ -30,7 +30,8 @@
 | 20000-20003 | Fehler- und Warn-Bitmasken |
 | 20004-20006 | Zählerdaten gültig, frisch, Quelltyp |
 | 20007-20009 | Überschusseinspeisung aktiv, angeschlossene PV-Eingänge, MPPT-Betriebsart |
-| 20010-20011 | Backup-Reserve eingeschaltet / aktiv |
+| 20010 | Backup-Funktion (EPS) eingeschaltet |
+| 20011 | Entladesperre aktiv: 1 = Entladen ist gesperrt, weil die Untergrenze erreicht wurde, bis zum Freigabepunkt (48016) |
 | 20012-20017 | CT-Leistung je Phase |
 | 20018-20029 | Netzbezug und Einspeisung als Energie (Tag, Monat, gesamt) |
 | 20030-20033 | PV-Energie (Tag, Monat) |

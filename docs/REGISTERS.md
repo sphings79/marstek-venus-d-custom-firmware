@@ -30,7 +30,8 @@
 | 20000-20003 | Error and warning bit masks |
 | 20004-20006 | Meter data valid, fresh, source type |
 | 20007-20009 | Surplus feed-in active, connected PV inputs, MPPT operating mode |
-| 20010-20011 | Backup reserve enabled / active |
+| 20010 | Backup (EPS) function enabled |
+| 20011 | Discharge lock active: 1 = discharging is blocked because the floor was reached, until the release point (48016) |
 | 20012-20017 | CT power per phase |
 | 20018-20029 | Grid import and export energy (day, month, total) |
 | 20030-20033 | PV energy (day, month) |
