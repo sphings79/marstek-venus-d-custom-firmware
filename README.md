@@ -7,6 +7,8 @@
 **A modified firmware for the Marstek Venus D battery storage (VNSD) that is built to work with Home Assistant over
 Modbus on the LAN port.**
 
+⭐ **Like the project? Please [give it a star](https://github.com/sphings79/marstek-venus-d-custom-firmware)** – it helps other Venus D owners to find it.
+
 > [!IMPORTANT]
 > **The patch script is not released yet.** It will follow once the builds have been tested on real hardware and are
 > marked as stable (Control 902, Micro 802, BMS 702).

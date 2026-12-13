@@ -7,6 +7,8 @@
 **Eine veränderte Firmware für den Batteriespeicher Marstek Venus D (VNSD), ausgelegt auf die Zusammenarbeit mit
 Home Assistant und Modbus über den LAN-Anschluss.**
 
+⭐ **Gefällt dir das Projekt? Dann [gib ihm bitte einen Stern](https://github.com/sphings79/marstek-venus-d-custom-firmware)** – so finden es auch andere Venus-D-Besitzer.
+
 > [!IMPORTANT]
 > **Das Patch-Skript ist noch nicht veröffentlicht.** Es folgt, sobald die Versionen am Gerät getestet sind und als
 > stabil gelten (Control 902, Micro 802, BMS 702).
