@@ -75,6 +75,8 @@ hängen von Netzwerk und Abfrageintervallen ab.
 
 > [!CAUTION]
 > Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund **75 A** möglich. **Das ist ungetestet.**
+> Es ist nicht bekannt, ob die Hardware für 75 A ausgelegt ist. **Es können Schäden entstehen, und es besteht
+> potenziell Brandgefahr.**
 > Wir empfehlen, die PV-Leistung auf **2800 W** zu begrenzen (Modbus-Register 48008).
 
 ## Wie funktioniert es?
