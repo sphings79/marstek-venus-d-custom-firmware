@@ -52,6 +52,20 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 - Die Entladegrenze gilt unabhängig davon, ob der Backup-Ausgang ein- oder ausgeschaltet ist.
 - Fehlerbehebungen für den Betrieb mit mehreren Packs und für die Kalibrierung.
 
+Alle neuen und korrigierten Register, die behobenen Fehler und was ins EEPROM geschrieben wird:
+**[Modbus-Register, Fehlerbehebungen und gespeicherte Einstellungen](docs/REGISTERS.de.md)**.
+
+## Kein Offline-Endpoint nötig
+
+Neuere Original-Firmware reagiert auf eine fehlende Marstek-Cloud: Version 150 setzt etwa alle 30 Minuten den
+Netzwerkchip zurück, Version 151 startet etwa alle 4 Stunden den ganzen Speicher neu. Deshalb betreiben viele einen
+lokalen „Offline-Endpoint“, der sich als Cloud ausgibt. **Mit dieser Firmware brauchst du keinen:** Sie baut auf
+Version 149 auf, und ihre Cloud-Funktionen sind entfernt, es wartet also nichts auf eine Antwort der Cloud.
+Offline-Endpoint und DNS-Umleitung kannst du abschalten.
+
+Der originale Ruhe-Neustart (eine Stunde ohne PV und mit ruhendem Wechselrichter) hat nichts mit der Cloud zu tun. Es
+gibt ihn weiterhin, außer solange die RS485-Steuerung aktiv ist.
+
 ## Wie schnell sind die Modbus-Abfragen?
 
 Gemessen in Home Assistant am 11.12.2026 an zwei Venus D, einer mit dem alten Zeitverhalten, einer mit dem

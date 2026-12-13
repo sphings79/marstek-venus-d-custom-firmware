@@ -51,6 +51,20 @@ Modbus on the LAN port.**
 - The discharge floor applies no matter whether the backup output is on or off.
 - Fixes for multi-pack operation and for the calibration.
 
+All new and fixed registers, the fixed bugs and what is stored in the EEPROM:
+**[Modbus registers, fixes and stored settings](docs/REGISTERS.md)**.
+
+## No offline endpoint needed
+
+Newer original firmware acts on a missing Marstek cloud: version 150 resets the network chip about every 30 minutes,
+version 151 restarts the whole battery about every 4 hours. That is why people run a local "offline endpoint" that
+pretends to be the cloud. **With this firmware you do not need one:** it is built on version 149, and its cloud
+functions are removed, so nothing waits for a cloud answer. You can switch your offline endpoint and its DNS redirect
+off.
+
+The original idle restart (one hour without PV and with an idle inverter) has nothing to do with the cloud. It still
+exists, except while the RS485 control mode is active.
+
 ## How fast are the Modbus reads?
 
 Measured in Home Assistant on 11 December 2026 on two Venus D, one with the old timing and one with the faster Modbus
