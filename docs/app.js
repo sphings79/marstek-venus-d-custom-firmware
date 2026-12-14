@@ -1,6 +1,9 @@
 "use strict";
 
-// Everything happens in the browser: no file leaves the computer, the page makes no requests.
+// Everything happens in the browser: no file leaves the computer. The only request the page makes is an
+// anonymous counting pixel on sphings-dev.de for visits and created files.
+
+const COUNTER = "https://sphings-dev.de/counter/github/venus-d-firmware/";
 
 const TEXT = {
   de: {
@@ -42,6 +45,7 @@ const TEXT = {
       "Zuletzt Micro 802."
     ],
     back: "Zurück zum Original: die Originaldateien auf demselben Weg und in derselben Reihenfolge flashen. Eine erloschene Garantie kommt damit nicht zurück.",
+    privacy: "Gezählt werden anonym die Seitenaufrufe und wie oft eine Firmwaredatei erzeugt wurde, ohne Cookies, auf meinem eigenen Server sphings-dev.de. Dabei verarbeitet der Server wie jeder Webserver deine IP-Adresse und Browserkennung; der Zähler speichert keine IP-Adressen. Deine Dateien werden nicht übertragen.",
     trademark: "„Marstek“ und „Venus“ sind Marken ihres Inhabers und dienen nur zur Beschreibung der Hardware."
   },
   en: {
@@ -83,6 +87,7 @@ const TEXT = {
       "Micro 802 last."
     ],
     back: "Back to the original: flash the original files the same way and in the same order. A voided warranty does not come back.",
+    privacy: "Page visits and the number of created firmware files are counted anonymously, without cookies, on my own server sphings-dev.de. Like any web server it processes your IP address and browser identification; the counter does not store IP addresses. Your files are not transmitted.",
     trademark: "\"Marstek\" and \"Venus\" are trademarks of their owner and are used only to describe the hardware."
   }
 };
@@ -91,6 +96,14 @@ const $ = id => document.getElementById(id);
 const built = new Map();          // component -> object URL
 let messages = [];                // [kind, key, ...args], kept so they can be re-translated
 let lang = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
+const counted = new Set();        // each name is counted once per page load
+
+// A plain image request, no script from the counting server.
+function count(name) {
+  if (counted.has(name) || /^(localhost|127\.0\.0\.1|\[::1\])?$/.test(location.hostname)) return;
+  counted.add(name);
+  new Image().src = `${COUNTER}${name}.gif`;
+}
 
 function element(tag, text) {
   const el = document.createElement(tag);
@@ -179,6 +192,7 @@ async function handleFile(file) {
   if (await sha256(result) !== patch.sha256) return ["error", "failed", file.name];
   if (built.has(patch.component)) URL.revokeObjectURL(built.get(patch.component));
   built.set(patch.component, URL.createObjectURL(new Blob([result], { type: "application/octet-stream" })));
+  count(`created-${patch.component.toLowerCase()}`);
   return ["ok", "done", file.name, patch.component, patch.version];
 }
 
@@ -207,3 +221,4 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 // a file dropped next to the box must not replace the page
 for (const type of ["dragover", "drop"]) window.addEventListener(type, event => event.preventDefault());
 render();
+count("page");
