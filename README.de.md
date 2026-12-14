@@ -10,8 +10,8 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 ⭐ **Gefällt dir das Projekt? Dann [gib ihm bitte einen Stern](https://github.com/sphings79/marstek-venus-d-custom-firmware)** – so finden es auch andere Venus-D-Besitzer.
 
 > [!IMPORTANT]
-> **Das Patch-Skript ist noch nicht veröffentlicht.** Es folgt, sobald die Versionen am Gerät getestet sind und als
-> stabil gelten (Control 902, Micro 802, BMS 702).
+> **Firmware erzeugen:** [https://sphings79.github.io/marstek-venus-d-custom-firmware/](https://sphings79.github.io/marstek-venus-d-custom-firmware/)
+> Vorher diese Seite ganz lesen. Nutzung auf eigene Gefahr.
 
 > [!WARNING]
 > - **Alle Cloud-Funktionen sind entfernt.** Keine Marstek-Cloud, kein MQTT, keine HTTP-Dienste, keine Updates von
@@ -101,9 +101,10 @@ Zahlen stammen von zwei verschiedenen Geräten und hängen von Netzwerk und Abfr
 
 ## Wie funktioniert es?
 
-Das Skript nimmt die **Original-Firmware-Dateien** deines Geräts, prüft ihre SHA-256-Prüfsumme, ändert die nötigen
-Bytes und prüft das Ergebnis erneut. Gleiche Eingabe ergibt immer die gleiche Ausgabe. **In diesem Repository liegt
-keine Firmware.**
+Die [Patch-Seite](https://sphings79.github.io/marstek-venus-d-custom-firmware/) läuft vollständig in deinem Browser. Du wählst die
+**Original-Firmware-Dateien** deines Geräts aus, die Seite erkennt sie an ihrer SHA-256-Prüfsumme, ändert die nötigen
+Bytes und prüft das Ergebnis erneut. Gleiche Eingabe ergibt immer die gleiche Ausgabe. Deine Dateien werden nirgendwohin
+übertragen. **In diesem Repository liegt keine Firmware**, nur die geänderten Bytes.
 
 | Komponente | Benötigte Originalversion | Wird zu |
 |---|---|---|
@@ -148,7 +149,8 @@ und in derselben Reihenfolge flashen: **BMS → Control → Micro**. Die Garanti
 
 **Bekomme ich noch Firmware-Updates von Marstek?** Nein. Ein Original-Update entfernt die Änderungen.
 
-**Ist die Firmware stabil?** Noch nicht. Sie läuft als Beta; stabile Versionen folgen nach den Tests.
+**Ist die Firmware stabil?** Die Versionen 902, 802 und 702 sind neu. Einiges davon ist bisher nur im Emulator
+getestet, zum Beispiel das Gleiten der Ladestandsanzeige. Es gibt keine Garantie.
 
 **Darf ich sie gewerblich einsetzen?** Nein. Siehe Lizenz.
 

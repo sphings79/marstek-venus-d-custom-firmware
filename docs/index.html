@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Marstek Venus D Custom Firmware - Patcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Language">
+    <button type="button" data-set-lang="de">Deutsch</button>
+    <button type="button" data-set-lang="en">English</button>
+  </nav>
+  <h1>Marstek Venus D <span data-i18n="title">Custom-Firmware erzeugen</span></h1>
+  <p data-i18n="intro"></p>
+  <noscript><p class="danger">JavaScript ist nötig. / JavaScript is required.</p></noscript>
+
+  <section>
+    <h2 data-i18n="noticeTitle"></h2>
+    <ul id="notices"></ul>
+    <div class="danger" role="alert">
+      <h3 data-i18n="fireTitle"></h3>
+      <p data-i18n="fireText"></p>
+    </div>
+    <label for="confirm" data-i18n="confirmLabel"></label>
+    <p class="phrase" id="phrase"></p>
+    <input id="confirm" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p id="confirmState" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section id="patch" hidden>
+    <h2 data-i18n="filesTitle"></h2>
+    <p data-i18n="filesText"></p>
+    <label class="drop" id="drop">
+      <span data-i18n="drop"></span>
+      <input id="files" type="file" accept=".bin" multiple>
+    </label>
+    <ul id="messages" aria-live="polite"></ul>
+    <table>
+      <thead><tr><th data-i18n="thPart"></th><th data-i18n="thNeeds"></th><th data-i18n="thResult"></th></tr></thead>
+      <tbody id="parts"></tbody>
+    </table>
+
+    <h2 data-i18n="flashTitle"></h2>
+    <ol id="flash"></ol>
+    <p><a href="https://sphings-dev.de/marstek/control/" rel="noopener noreferrer">Marstek BLE Control</a></p>
+    <p data-i18n="back"></p>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/sphings79/marstek-venus-d-custom-firmware" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware/blob/main/LICENSE.md" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a></p>
+    <p data-i18n="trademark"></p>
+  </footer>
+</main>
+<script src="patches.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

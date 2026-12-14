@@ -10,8 +10,8 @@ Modbus on the LAN port.**
 ⭐ **Like the project? Please [give it a star](https://github.com/sphings79/marstek-venus-d-custom-firmware)** – it helps other Venus D owners to find it.
 
 > [!IMPORTANT]
-> **The patch script is not released yet.** It will follow once the builds have been tested on real hardware and are
-> marked as stable (Control 902, Micro 802, BMS 702).
+> **Build your firmware:** [https://sphings79.github.io/marstek-venus-d-custom-firmware/](https://sphings79.github.io/marstek-venus-d-custom-firmware/)
+> Read this whole page first. Use it at your own risk.
 
 > [!WARNING]
 > - **All cloud functions are removed.** No Marstek cloud, no MQTT, no HTTP services, no updates from Marstek. If you
@@ -99,9 +99,10 @@ different devices and depend on the network and the polling intervals.
 
 ## How does it work?
 
-The script takes the **original firmware files** of your device, checks their SHA-256 checksum, changes the necessary
-bytes and checks the result again. The same input always gives the same output. **No firmware is included in this
-repository.**
+The [patch page](https://sphings79.github.io/marstek-venus-d-custom-firmware/) runs completely in your browser. You choose the
+**original firmware files** of your device, the page recognises them by their SHA-256 checksum, changes the necessary
+bytes and checks the result again. The same input always gives the same output. Your files are not sent anywhere.
+**No firmware is included in this repository**, only the changed bytes.
 
 | Component | Original version needed | Becomes |
 |---|---|---|
@@ -147,7 +148,8 @@ warranty back.
 
 **Do I still get firmware updates from Marstek?** No. Installing an original update removes the changes.
 
-**Is the firmware stable?** Not yet. It runs as a beta; stable releases follow after testing.
+**Is the firmware stable?** The versions 902, 802 and 702 are new. Parts of them have only been tested in the
+emulator so far, for example the gliding of the state of charge display. There is no guarantee.
 
 **May I use it commercially?** No. See the license.
 

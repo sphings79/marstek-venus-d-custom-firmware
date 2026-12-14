@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --fg: #1b1f24; --muted: #59636e; --line: #d8dde3; --accent: #0b6bcb; --red: #b42318; --redbg: #fef1f0; --ok: #1a7f37; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --card: #1a1f25; --fg: #e8ecf0; --muted: #9aa5b1; --line: #313944; --accent: #6cb1ff; --red: #ff8a80; --redbg: #3a1c1a; --ok: #5fd07a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; margin: 1.25rem 0; overflow-x: auto; }
+a { color: var(--accent); }
+.lang { display: flex; gap: .5rem; justify-content: flex-end; }
+button, .button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; padding: .35rem .8rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.danger { border: 3px solid var(--red); background: var(--redbg); border-radius: 8px; padding: .25rem 1rem; margin: 1rem 0; }
+.danger h3 { color: var(--red); margin: .6rem 0; }
+.phrase { font-weight: 700; margin: .25rem 0; user-select: none; }
+input[type="text"] { font: inherit; width: 100%; padding: .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.muted { color: var(--muted); }
+.drop { display: block; border: 2px dashed var(--line); border-radius: 8px; padding: 1.5rem; text-align: center; cursor: pointer; }
+.drop.over { border-color: var(--accent); }
+.drop input { display: block; margin: .75rem auto 0; max-width: 100%; }
+#messages li.error { color: var(--red); }
+#messages li.ok { color: var(--ok); }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+footer { color: var(--muted); font-size: .85rem; }
