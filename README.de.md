@@ -47,6 +47,10 @@ Home Assistant und Modbus über den LAN-Anschluss.**
   statt nach einem geschätzten Ladestand.
 - Kein pauschaler Standby-Abzug vom Ladestand mehr; er wird in jeder Ruhestunde aus der Zellspannung neu berechnet,
   wo die Spannung das zulässt.
+- In Ruhe folgt die Anzeige dem berechneten Ladestand, rund 0,5 % pro Minute nach unten und 1 % pro Minute nach oben.
+  Im Original sinkt sie dort nur sehr langsam und steigt nie.
+- Am Ende der Entladung wird der Ladestand ab 2,90 V Zellspannung allmählich Richtung 5 % geführt, statt lange stehen
+  zu bleiben und dann um mehrere Prozent zu springen.
 - Schwellen an die 5 % Rest angepasst, Unterstützung für die Kalibrierungsladung.
 
 **Micro (Wechselrichterplatine)**
@@ -75,7 +79,7 @@ schnelleren Modbus TCP und dem Spiegelblock samt Cache-Proxy:
 
 | | 1 Integration, vorher | 1 Integration, nachher | 2 Integrationen, vorher | 2 Integrationen, nachher |
 |---|---|---|---|---|
-| Control-Firmware | 901.0 | 901.3 + Proxy-Cache | 901.0 | 901.3 + Proxy-Cache |
+| Stand | Original-Timing | 902 + Proxy-Cache | Original-Timing | 902 + Proxy-Cache |
 | Antwort an den Client, Median | 54 ms | **0 ms** | 22 ms | **0 ms** |
 | Antwort an den Client, 95 % | 69 ms | **1 ms** | 218 ms | **9 ms** |
 | Längste Antwort | 70 ms | **31 ms** | 220 ms | **178 ms** |
@@ -83,9 +87,9 @@ schnelleren Modbus TCP und dem Spiegelblock samt Cache-Proxy:
 | Wartezeit auf den Speicher | 9,1 % | **2,4 %** | 29,9 % | **2,9 %** |
 | Fehler und Warnungen | 0 | 0 | 0 | 0 |
 
-901.0 ist bereits eine Custom-Version, antwortet aber noch mit dem Zeitverhalten der Original-Firmware. Ein Vergleich
-mit der unveränderten Original-Firmware wurde nicht gemessen. Die Zahlen stammen von zwei verschiedenen Geräten und
-hängen von Netzwerk und Abfrageintervallen ab.
+„Original-Timing“ ist eine frühe Custom-Version, die noch mit dem Zeitverhalten der Original-Firmware antwortet; die
+unveränderte Original-Firmware selbst wurde nicht gemessen. „902“ wurde mit einer Vorabversion der 902 gemessen. Die
+Zahlen stammen von zwei verschiedenen Geräten und hängen von Netzwerk und Abfrageintervallen ab.
 
 ## Warnung: Überschusseinspeisung bei viel PV-Leistung
 

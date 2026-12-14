@@ -46,6 +46,10 @@ Modbus on the LAN port.**
   of an estimated state of charge.
 - No fixed standby deduction from the state of charge; it is recalculated from the cell voltage during every idle hour
   where the voltage allows it.
+- At rest the displayed state of charge follows the calculated one, about 0.5 % per minute downwards and 1 % per
+  minute upwards. The original only creeps down there and never goes up.
+- At the end of a discharge the state of charge is led gradually towards 5 % from a cell voltage of 2.90 V on, instead
+  of staying high and then jumping several percent.
 - Thresholds matched to the 5 % floor, and support for the calibration charge.
 
 **Micro (the inverter board)**
@@ -74,7 +78,7 @@ TCP and the mirror block plus the caching proxy:
 
 | | 1 integration, before | 1 integration, after | 2 integrations, before | 2 integrations, after |
 |---|---|---|---|---|
-| Control firmware | 901.0 | 901.3 + proxy cache | 901.0 | 901.3 + proxy cache |
+| Build | original timing | 902 + proxy cache | original timing | 902 + proxy cache |
 | Answer to the client, median | 54 ms | **0 ms** | 22 ms | **0 ms** |
 | Answer to the client, 95 % | 69 ms | **1 ms** | 218 ms | **9 ms** |
 | Longest answer | 70 ms | **31 ms** | 220 ms | **178 ms** |
@@ -82,9 +86,9 @@ TCP and the mirror block plus the caching proxy:
 | Time spent waiting for the battery | 9.1 % | **2.4 %** | 29.9 % | **2.9 %** |
 | Errors and warnings | 0 | 0 | 0 | 0 |
 
-901.0 is already a custom build, but it still answers with the timing of the original firmware. A comparison with the
-untouched original firmware has not been measured. The numbers come from two different devices and depend on your
-network and polling settings.
+"Original timing" is an early custom build that still answers with the timing of the original firmware; the unchanged
+original firmware itself was not measured. "902" was measured with a pre-release of 902. The numbers come from two
+different devices and depend on the network and the polling intervals.
 
 ## Warning: surplus feed-in with a lot of PV power
 
