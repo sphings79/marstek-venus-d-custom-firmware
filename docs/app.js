@@ -36,6 +36,8 @@ const TEXT = {
     already: (file, part, version) => `${file}: ist bereits ${part} ${version}. Bitte die Originaldatei wählen.`,
     failed: file => `${file}: Prüfsumme des Ergebnisses stimmt nicht, nicht verwenden.`,
     nocrypto: "Dieser Browser kann keine Prüfsummen berechnen. Bitte einen aktuellen Browser verwenden.",
+    verifyTitle: "Download prüfen",
+    verifyText: "Empfohlen vor dem Flashen: Die SHA-256-Summe jeder heruntergeladenen Datei muss exakt mit der hier genannten übereinstimmen. Stimmt auch nur ein Zeichen nicht, nicht flashen. Unter Windows die Eingabeaufforderung benutzen, am Mac das Terminal.",
     flashTitle: "Flashen",
     flash: [
       "Alle drei Dateien herunterladen, bevor du anfängst.",
@@ -78,6 +80,8 @@ const TEXT = {
     already: (file, part, version) => `${file}: is already ${part} ${version}. Please choose the original file.`,
     failed: file => `${file}: the checksum of the result does not match, do not use it.`,
     nocrypto: "This browser cannot calculate checksums. Please use a current browser.",
+    verifyTitle: "Check the download",
+    verifyText: "Recommended before flashing: the SHA-256 checksum of each downloaded file must match the one shown here exactly. If even one character differs, do not flash it. Use the Command Prompt on Windows and the Terminal on a Mac.",
     flashTitle: "Flashing",
     flash: [
       "Download all three files before you start.",
@@ -127,6 +131,14 @@ function render() {
   renderState();
   renderMessages();
   renderParts();
+}
+
+// The same for both languages: expected checksums and the commands to compute them.
+function renderVerify() {
+  $("sums").replaceChildren(...PATCHES.flatMap(p => [element("dt", `${p.component} ${p.version}: ${p.outputName}`), element("dd", p.sha256)]));
+  $("cmdWindows").textContent = ["cd %USERPROFILE%\\Downloads",
+    ...PATCHES.map(p => `certutil -hashfile ${p.outputName} SHA256`)].join("\n");
+  $("cmdMac").textContent = ["cd ~/Downloads", `shasum -a 256 ${PATCHES.map(p => p.outputName).join(" ")}`].join("\n");
 }
 
 function renderState() {
@@ -220,5 +232,6 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 }
 // a file dropped next to the box must not replace the page
 for (const type of ["dragover", "drop"]) window.addEventListener(type, event => event.preventDefault());
+renderVerify();
 render();
 count("page");
