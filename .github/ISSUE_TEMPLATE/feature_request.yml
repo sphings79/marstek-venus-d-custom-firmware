@@ -1,0 +1,21 @@
+name: Feature request / Funktionswunsch
+description: Suggest a change or a new function / Änderung oder neue Funktion vorschlagen
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or German is fine. / Deutsch oder Englisch.
+  - type: textarea
+    id: wish
+    attributes:
+      label: What should the firmware do? / Was soll die Firmware können?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you need it for? / Wofür brauchst du das?
+    validations:
+      required: true

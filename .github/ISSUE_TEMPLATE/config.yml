@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Home Assistant integration / Integration
+    url: https://github.com/sphings79/marstek-modbus-suite/issues
+    about: Problems with entities or the integration / Probleme mit Entitäten oder der Integration
+  - name: Modbus proxy
+    url: https://github.com/sphings79/marstek-custom-fw-modbus-proxy/issues
+    about: Problems with the proxy / Probleme mit dem Proxy

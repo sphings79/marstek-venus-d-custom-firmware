@@ -1,0 +1,88 @@
+name: Bug report / Fehlermeldung
+description: Something does not work with the custom firmware / Etwas funktioniert mit der Custom-Firmware nicht
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or German is fine. / Deutsch oder Englisch.
+
+        **Do not post serial numbers, MAC addresses, IP addresses or passwords. Do not attach firmware files.**
+        **Keine Seriennummern, MAC-Adressen, IP-Adressen oder Passwörter posten. Keine Firmware-Dateien anhängen.**
+
+        This project is for the **Venus D (VNSD)** only. / Dieses Projekt ist **nur für die Venus D (VNSD)**.
+  - type: input
+    id: control
+    attributes:
+      label: Control version / Control-Version
+      placeholder: "902"
+    validations:
+      required: true
+  - type: input
+    id: micro
+    attributes:
+      label: Micro version / Micro-Version
+      placeholder: "802"
+    validations:
+      required: true
+  - type: input
+    id: bms
+    attributes:
+      label: BMS version (all packs) / BMS-Version (alle Packs)
+      placeholder: "702, 702, 702"
+    validations:
+      required: true
+  - type: dropdown
+    id: packs
+    attributes:
+      label: Number of battery packs / Anzahl Akkupacks
+      description: Including the main unit / inklusive Hauptgerät
+      options: ["1", "2", "3", "4", "5", "6"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Was passiert?
+      description: What did you expect instead? / Was hättest du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Schritte zum Nachstellen
+      description: |
+        Include what happened before, e.g. flashing or a restart. / Auch was vorher war, z. B. Flashen oder Neustart.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date and time / Datum und Uhrzeit
+      placeholder: "2026-12-14 12:30"
+  - type: textarea
+    id: values
+    attributes:
+      label: Values and logs / Werte und Logs
+      description: |
+        State of charge and cell voltages per pack, operating mode, charge and discharge power, Home Assistant log lines.
+        / SoC und Zellspannungen je Pack, Betriebsmodus, Lade- und Entladeleistung, Zeilen aus dem Home-Assistant-Log.
+      render: text
+  - type: input
+    id: integration
+    attributes:
+      label: Home Assistant integration and version / HA-Integration und Version
+      placeholder: "Marstek Modbus Suite 4.1.x"
+  - type: dropdown
+    id: proxy
+    attributes:
+      label: Modbus proxy in use? / Modbus-Proxy im Einsatz?
+      options: ["No / Nein", "Marstek Custom FW Modbus Proxy", "Other / Anderer"]
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks / Prüfungen
+      options:
+        - label: I flashed all three parts (BMS, Control, Micro). / Ich habe alle drei Teile geflasht.
+          required: true
