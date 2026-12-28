@@ -8,6 +8,9 @@ Die drei Teile gehören zusammen. Erst BMS flashen, dann Control, dann Micro. Ne
 
 ### Control 903
 
+- Die PV-Leistung ist ab Werk auf 2800 W begrenzt (48008, bis 4000 W einstellbar). Ein selbst geschriebener Wert bleibt
+  erhalten. 903 wurde dafür neu gebaut: Wer die erste 903 geflasht hat, hat weiter 4000 W als Standard und flasht die
+  Control neu oder schreibt 48008 = 2800.
 - Ladegrenze je Pack sowie Tage und Zyklen, seit jedes Pack zuletzt voll war.
 - Auswahl der Packs für eine Kalibrierungsladung, optionale Balancing-Haltephase am Ende und eine Schreibsperre,
   solange die Kalibrierung läuft.

@@ -102,10 +102,10 @@ Zahlen stammen von zwei verschiedenen Geräten und hängen von Netzwerk und Abfr
 ## Warnung: Überschusseinspeisung bei viel PV-Leistung
 
 > [!CAUTION]
-> Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund **75 A** möglich. **Das ist ungetestet.**
-> Es ist nicht bekannt, ob die Hardware für 75 A ausgelegt ist. **Es können Schäden entstehen, und es besteht
-> potenziell Brandgefahr.**
-> Wir empfehlen, die PV-Leistung auf **2800 W** zu begrenzen (Modbus-Register 48008).
+> Die Custom-Firmware begrenzt die PV-Leistung deshalb ab Werk auf **2800 W** (Modbus-Register 48008). Wer höher
+> stellt (bis 4000 W), tut das auf eigene Gefahr: Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund
+> **75 A** möglich. **Das ist ungetestet.** Es ist nicht bekannt, ob die Hardware für 75 A ausgelegt ist. **Es können
+> Schäden entstehen, und es besteht potenziell Brandgefahr.**
 
 ## Wie funktioniert es?
 

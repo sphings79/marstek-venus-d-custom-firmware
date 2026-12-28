@@ -8,6 +8,9 @@ The three parts belong together. Flash BMS, then Control, then Micro. Newest ver
 
 ### Control 903
 
+- The PV power is limited to 2800 W by default (48008, adjustable up to 4000 W). A value you have written yourself is
+  kept. 903 was rebuilt for this: if you flashed the first 903, your default is still 4000 W; flash the Control again
+  or write 48008 = 2800.
 - Charge limit per pack, and the days and cycles since each pack was last full.
 - Choice of the packs for a calibration charge, an optional balancing hold at the end, and a write lock while the
   calibration is running.

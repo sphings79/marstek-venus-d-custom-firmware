@@ -13,7 +13,7 @@
 | 48005 | read/write | LED on/off | 0-1 | no |
 | 48006 | read/write | Bluetooth advertising | 0-1 | yes |
 | 48007 | read | Forced-charge request of the BMS | | |
-| 48008 | read/write | Maximum PV power of all four inputs in watts | 100-4000 (default 4000) | yes |
+| 48008 | read/write | Maximum PV power of all four inputs in watts | 100-4000 (default 2800) | yes |
 | 48009 | read/write | LED brightness, 0 = brightest | 0-7 | yes |
 | 48010 | read/write | Power offset for self-consumption in watts, signed | within charge/discharge limit | yes |
 | 48012 | read/write | CT type / stabilisation profile | 0-2 | yes |

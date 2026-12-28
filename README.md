@@ -101,9 +101,10 @@ different devices and depend on the network and the polling intervals.
 ## Warning: surplus feed-in with a lot of PV power
 
 > [!CAUTION]
-> With surplus feed-in and the full 4000 W of PV, currents of about **75 A** are possible. **This is untested.**
-> It is not known whether the hardware is designed for 75 A. **Damage can occur, and there is a potential fire hazard.**
-> We recommend limiting the PV power to **2800 W** (Modbus register 48008).
+> The custom firmware therefore limits the PV power to **2800 W** by default (Modbus register 48008). Raising it
+> (up to 4000 W) is at your own risk: with surplus feed-in and the full 4000 W of PV, currents of about **75 A** are
+> possible. **This is untested.** It is not known whether the hardware is designed for 75 A. **Damage can occur, and
+> there is a potential fire hazard.**
 
 ## How does it work?
 

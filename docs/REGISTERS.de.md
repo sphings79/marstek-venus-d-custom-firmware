@@ -13,7 +13,7 @@
 | 48005 | lesen/schreiben | LED an/aus | 0-1 | nein |
 | 48006 | lesen/schreiben | Bluetooth-Advertising | 0-1 | ja |
 | 48007 | lesen | Zwangslade-Anforderung des BMS | | |
-| 48008 | lesen/schreiben | Maximale PV-Leistung aller vier Eingänge in Watt | 100-4000 (Standard 4000) | ja |
+| 48008 | lesen/schreiben | Maximale PV-Leistung aller vier Eingänge in Watt | 100-4000 (Standard 2800) | ja |
 | 48009 | lesen/schreiben | LED-Helligkeit, 0 = am hellsten | 0-7 | ja |
 | 48010 | lesen/schreiben | Leistungs-Offset beim Eigenverbrauch in Watt, mit Vorzeichen | innerhalb der Lade-/Entladegrenze | ja |
 | 48012 | lesen/schreiben | CT-Typ / Stabilisierungsprofil | 0-2 | ja |

@@ -20,7 +20,7 @@ const TEXT = {
       "Alle drei Teile müssen installiert werden, in der Reihenfolge BMS, Control, Micro. Alle Akkupacks brauchen dieselbe BMS-Version."
     ],
     fireTitle: "⚠ Brandgefahr bei viel PV-Leistung",
-    fireText: "Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund 75 A möglich. Das ist ungetestet. Es ist nicht bekannt, ob die Hardware dafür ausgelegt ist. Es können Schäden entstehen, und es besteht potenziell Brandgefahr. Empfehlung: die PV-Leistung auf 2800 W begrenzen (Modbus-Register 48008).",
+    fireText: "Die Custom-Firmware begrenzt die PV-Leistung ab Werk auf 2800 W (Modbus-Register 48008). Höher stellen ist auf eigene Gefahr: Mit Überschusseinspeisung und vollen 4000 W PV sind Ströme von rund 75 A möglich. Das ist ungetestet. Es ist nicht bekannt, ob die Hardware dafür ausgelegt ist. Es können Schäden entstehen, und es besteht potenziell Brandgefahr.",
     confirmLabel: "Zum Fortfahren diesen Satz eintippen:",
     phrase: "Ich verstehe das Risiko",
     waiting: "Der Satz fehlt noch oder stimmt nicht.",
@@ -64,7 +64,7 @@ const TEXT = {
       "All three parts must be installed, in the order BMS, Control, Micro. All battery packs need the same BMS version."
     ],
     fireTitle: "⚠ Fire hazard with a lot of PV power",
-    fireText: "With surplus feed-in and the full 4000 W of PV, currents of about 75 A are possible. This is untested. It is not known whether the hardware is designed for it. Damage can occur, and there is a potential fire hazard. Recommendation: limit the PV power to 2800 W (Modbus register 48008).",
+    fireText: "The custom firmware limits the PV power to 2800 W by default (Modbus register 48008). Raising it is at your own risk: with surplus feed-in and the full 4000 W of PV, currents of about 75 A are possible. This is untested. It is not known whether the hardware is designed for it. Damage can occur, and there is a potential fire hazard.",
     confirmLabel: "Type this sentence to continue:",
     phrase: "I understand the risk",
     waiting: "The sentence is missing or does not match.",
