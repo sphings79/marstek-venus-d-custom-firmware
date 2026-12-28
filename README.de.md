@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/de/btn_build.svg" width="260" alt="Firmware erzeugen"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/de/btn_star.svg" width="260" alt="Stern auf GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/de/btn_coffee.svg" width="260" alt="Kaffee spendieren"></a>
 </p>
 
@@ -64,6 +65,7 @@ Alle Werte lassen sich in Home Assistant schalten und automatisieren. [Alle Regi
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/de/btn_build.svg" width="260" alt="Firmware erzeugen"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/de/btn_star.svg" width="260" alt="Stern auf GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/de/btn_coffee.svg" width="260" alt="Kaffee spendieren"></a>
 </p>
 
@@ -164,6 +166,7 @@ die Garantie kommt damit nicht wieder.
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/de/btn_build.svg" width="260" alt="Firmware erzeugen"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/de/btn_star.svg" width="260" alt="Stern auf GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/de/btn_coffee.svg" width="260" alt="Kaffee spendieren"></a>
 </p>
 

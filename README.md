@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/en/btn_coffee.svg" width="260" alt="Buy me a coffee"></a>
 </p>
 
@@ -63,6 +64,7 @@ All values can be switched and automated in Home Assistant. [See all registers](
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/en/btn_coffee.svg" width="260" alt="Buy me a coffee"></a>
 </p>
 
@@ -163,6 +165,7 @@ it does not bring the warranty back.
 <p align="center">
   <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
   <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+  <br>
   <a href="https://buymeacoffee.com/sphings"><img src="docs/images/readme/en/btn_coffee.svg" width="260" alt="Buy me a coffee"></a>
 </p>
 
