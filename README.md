@@ -1,117 +1,132 @@
-<img src="docs/images/social-preview.svg" alt="Custom firmware for the Marstek Venus D: local control via Home Assistant and Modbus TCP, without the cloud" width="100%">
+<p><img src="docs/images/readme/en/hero.svg" alt="Your battery. Your network. Custom firmware for the Marstek Venus D" width="100%"></p>
 
 **English** · [Deutsch](README.de.md)
 
 # Marstek Venus D custom firmware: local control with Home Assistant and Modbus TCP, no cloud
 
-**A modified firmware for the Marstek Venus D battery storage (VNSD) that is built to work with Home Assistant over
-Modbus on the LAN port.**
+<p align="center">Like the project? A star helps other Venus D owners to find it.</p>
+<p align="center">
+  <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
+  <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+</p>
 
-⭐ **Like the project? Please [give it a star](https://github.com/sphings79/marstek-venus-d-custom-firmware)** – it helps other Venus D owners to find it.
-
-> [!IMPORTANT]
-> **Build your firmware:** [https://sphings79.github.io/marstek-venus-d-custom-firmware/](https://sphings79.github.io/marstek-venus-d-custom-firmware/)
-> Read this whole page first. Use it at your own risk.
+<p align="center"><a href="https://github.com/sphings79/marstek-modbus-suite">Modbus Suite for Home Assistant</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="docs/DETAILS.md">All details</a></p>
 
 > [!WARNING]
-> - **All cloud functions are removed.** No Marstek cloud, no MQTT, no HTTP services, no updates from Marstek. If you
->   want to keep using the cloud features, do not install this firmware.
-> - **Your warranty is void** once you flash it.
-> - **Not affiliated with Marstek.** This is a private project, not endorsed or supported by the manufacturer.
-> - **Use at your own risk.** A wrong or interrupted flash can leave the device unusable.
+> **Use at your own risk.** Flashing voids your warranty, and **all cloud functions are gone** (no Marstek cloud, no
+> MQTT, no updates from Marstek). Not a Marstek project. A wrong or interrupted flash can leave the device unusable.
 
-## Contents
+## Why switch?
 
-[What changes?](#what-does-the-custom-firmware-change) · [Surplus feed-in warning](#warning-surplus-feed-in-with-a-lot-of-pv-power) ·
-[How it works](#how-does-it-work) · [Installation order](#which-order-do-i-have-to-flash-in) ·
-[Back to original](#how-do-i-get-back-to-the-original-firmware) · [Home Assistant](#what-do-i-need-in-home-assistant) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <img src="docs/images/readme/en/tile_local.svg" alt="No cloud" width="32%">
+  <img src="docs/images/readme/en/tile_depth.svg" alt="Up to 95 % usable" width="32%">
+  <img src="docs/images/readme/en/tile_packs.svg" alt="Every pack in view" width="32%">
+  <img src="docs/images/readme/en/tile_bms.svg" alt="Honest charge level" width="32%">
+  <img src="docs/images/readme/en/tile_calib.svg" alt="Calibrate by choice" width="32%">
+  <img src="docs/images/readme/en/tile_source.svg" alt="Off-grid charging" width="32%">
+  <img src="docs/images/readme/en/tile_surplus.svg" alt="Smart surplus" width="32%">
+  <img src="docs/images/readme/en/tile_plans.svg" alt="Schedules stay" width="32%">
+  <img src="docs/images/readme/en/tile_modbus.svg" alt="More Modbus" width="32%">
+  <img src="docs/images/readme/en/tile_balance.svg" alt="Cell balancing" width="32%">
+  <img src="docs/images/readme/en/tile_diag.svg" alt="Full diagnostics" width="32%">
+  <img src="docs/images/readme/en/tile_fixes.svg" alt="Bugs fixed" width="32%">
+</p>
 
-## What does the custom firmware change?
+## Cell balancing
 
-**Control (the energy management board)**
+<p><img src="docs/images/readme/en/balancing.svg" alt="Cell balancing after a full charge, schematic" width="100%"></p>
 
-- No cloud: cloud, MQTT and HTTP functions are removed. Bluetooth stays.
-- Depth of discharge adjustable up to 95 % (5 % floor), with an adjustable point at which discharging is allowed again.
-- With several battery packs, the discharge stop follows the fullest pack instead of the average.
-- A third surplus feed-in mode: house first, then battery, the rest goes to the grid at any state of charge.
-- A PV power limit that can be set over Modbus.
-- A calibration charge that fills one pack after the other to 100 %.
-- The RS485 control mode survives a restart.
-- Many additional Modbus registers, faster Modbus TCP and a compact mirror block for fast polling.
-- A charge limit per pack, and the days and cycles since each pack was last full.
-- Choice of the packs for a calibration charge, with an optional balancing hold at the end.
-- A grid-independent charge source: while on, nothing is fed into the grid plug.
-- The Modbus schedules survive a restart.
-- An identification block (20900) that tells software which features the firmware has.
-- Fixes for several faults of the original firmware, among them requests that hung or dropped the Modbus connection.
+<p><img src="docs/images/readme/en/balancing_parallel.svg" alt="Pack 1 keeps balancing while pack 2 is charging" width="100%"></p>
 
-**BMS (in every battery pack)**
+- **Also while other packs are charging:** a full pack keeps balancing although the next one is already being charged. Each pack does this on its own. It pauses when the pack itself discharges or a cell is below 3.2 V. Above 45 °C, on a fault or a restart it stops.
+- **On after a full charge:** cells that were balanced while charging are balanced further, 1 minute per mV above the lowest cell, 6 hours at most.
+- **Visible:** register 20045 and the Modbus Suite show which pack is balancing.
+- **Hold phase:** if wanted, keep charging with 50–200 W at the end of the calibration charge (48019).
+- **Experimental, off by default:** balancing of empty, resting packs (48025). Its effect has not been shown yet.
 
-- The forced charge is triggered by the lowest cell voltage (below 2.70 V, below 2.60 V under 0 °C, for 60 s) instead
-  of an estimated state of charge.
-- No fixed standby deduction from the state of charge; it is recalculated from the cell voltage during every idle hour
-  where the voltage allows it.
-- At rest the displayed state of charge follows the calculated one, about 0.5 % per minute downwards and 1 % per
-  minute upwards. The original only creeps down there and never goes up.
-- At the end of a discharge the state of charge is led gradually towards 5 % from a cell voltage of 2.90 V on, instead
-  of staying high and then jumping several percent.
-- Thresholds matched to the 5 % floor, and support for the calibration charge.
-- The high cells are balanced on after a full charge.
-- Experimental, off by default: balancing of empty, resting packs (48025). Its effect has not been shown yet.
+## More Modbus: what you can do with it
 
-**Micro (the inverter board)**
+<p align="center">
+  <img src="docs/images/readme/en/example_winter.svg" alt="Keep a reserve in winter" width="49%">
+  <img src="docs/images/readme/en/example_gentle.svg" alt="Go easy on cells" width="49%">
+  <img src="docs/images/readme/en/example_generator.svg" alt="Charge from a generator" width="49%">
+  <img src="docs/images/readme/en/example_pv.svg" alt="Limit PV power" width="49%">
+  <img src="docs/images/readme/en/example_night.svg" alt="LED off at night" width="49%">
+  <img src="docs/images/readme/en/example_calib.svg" alt="Calibrate one pack" width="49%">
+</p>
 
-- The discharge floor applies no matter whether the backup output is on or off.
-- Fixes for multi-pack operation and for the calibration.
-- With the grid-independent charge source on, the accepted grid frequency reaches 53 Hz (for generators).
+All values can be switched and automated in Home Assistant. [See all registers](docs/REGISTERS.md)
 
-All new and fixed registers, the fixed bugs and what is stored in the EEPROM:
-**[Modbus registers, fixes and stored settings](docs/REGISTERS.md)**.
+<p align="center">Convinced? Your firmware is three steps away. And I am happy about a star.</p>
+<p align="center">
+  <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
+  <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+</p>
 
-## No offline endpoint needed
+## Also included
 
-Newer original firmware acts on a missing Marstek cloud: version 150 resets the network chip about every 30 minutes,
-version 151 restarts the whole battery about every 4 hours. That is why people run a local "offline endpoint" that
-pretends to be the cloud. **With this firmware you do not need one:** it is built on version 149, and its cloud
-functions are removed, so nothing waits for a cloud answer. You can switch your offline endpoint and its DNS redirect
-off.
+- Read and set the clock, LED brightness, Bluetooth visibility
+- CT profile, self-consumption offset, regulation ratio, parallel operation, power class
+- The resting packs take turns
+- The EEPROM is only written when a value changes
+- An identification block that lets the Suite recognise the functions itself
 
-The original idle restart (one hour without PV and with an idle inverter) has nothing to do with the cloud. It still
-exists, except while the RS485 control mode is active.
+## Fixed bugs and weaknesses of the original firmware
 
-## How fast are the Modbus reads?
+### Discharging
 
-Measured in Home Assistant on 11 December 2026 on two Venus D, one with the old timing and one with the faster Modbus
-TCP and the mirror block plus the caching proxy:
+- **Fullest pack instead of the average:** with several packs, the discharge stop, backup reserve and the limits of the schedules follow the fullest pack. Before, an almost empty pack stopped the others as well.
+- The configured floor also applies with the backup output off. Before, the inverter then used its own, higher one.
+- Discharging could stay blocked after the backup output had switched off at a low level and came back.
 
-| | 1 integration, before | 1 integration, after | 2 integrations, before | 2 integrations, after |
-|---|---|---|---|---|
-| Build | original timing | 902 + proxy cache | original timing | 902 + proxy cache |
-| Answer to the client, median | 54 ms | **0 ms** | 22 ms | **0 ms** |
-| Answer to the client, 95 % | 69 ms | **1 ms** | 218 ms | **9 ms** |
-| Longest answer | 70 ms | **31 ms** | 220 ms | **178 ms** |
-| Registers read from the battery per second | 12 | **121** | 15 | **234** |
-| Time spent waiting for the battery | 9.1 % | **2.4 %** | 29.9 % | **2.9 %** |
-| Errors and warnings | 0 | 0 | 0 | 0 |
+### Charge level, packs and balancing
 
-"Original timing" is an early custom build that still answers with the timing of the original firmware; the unchanged
-original firmware itself was not measured. "902" was measured with a pre-release of 902. The numbers come from two
-different devices and depend on the network and the polling intervals.
+- Balancing starts from 0.25 A of charge current instead of above 1 A.
+- At a low level and idle, the first pack always carried the standby load. Now the fullest one does.
+- The displayed charge level hardly fell at rest, never rose and jumped several percent at low cell voltage.
+- The forced charge followed an estimated charge level instead of the cell voltage.
 
-## Warning: surplus feed-in with a lot of PV power
+### Modbus and control
 
-> [!CAUTION]
-> The custom firmware therefore limits the PV power to **2800 W** by default (Modbus register 48008). Raising it
-> (up to 4000 W) is at your own risk: with surplus feed-in and the full 4000 W of PV, currents of about **75 A** are
-> possible. **This is untested.** It is not known whether the hardware is designed for 75 A. **Damage can occur, and
-> there is a potential fire hazard.**
+- Long Modbus reads (123–125 registers) hung the control board.
+- Negative values were shown wrongly, reading register 32103 dropped the connection.
+- Modbus TCP error answers had a wrong length field.
+- Maximum charge and discharge power read 0 after a restart, the maximum SoC (44000) was lost.
+- The battery calibration duration stayed at about 0.
+- RS485 control dropped out, mostly because of the idle restart after one hour.
+- Schedules written over Modbus were gone after a restart.
 
-## How does it work?
+## Original versus custom
 
-The [patch page](https://sphings79.github.io/marstek-venus-d-custom-firmware/) runs completely in your browser. You choose the
-**original firmware files** of your device, the page recognises them by their SHA-256 checksum, changes the necessary
-bytes and checks the result again. The same input always gives the same output. Your files are not sent anywhere.
-**No firmware is included in this repository**, only the changed bytes.
+| | Original | Custom firmware |
+|---|---|---|
+| Marstek cloud | yes | **removed, Bluetooth stays** |
+| Offline endpoint needed | often, with newer versions | **no** |
+| Discharge stop with several packs | by the average | **by the fullest pack** |
+| Forced charge | by estimated charge level | **by the lowest cell voltage** |
+| Charge level at rest | creeps down, never rises | **follows the calculated value** |
+| Modbus schedules after a restart | gone | **kept** |
+| Updates from Marstek | yes | **no** |
+| Manufacturer warranty | yes | **void** |
+
+## What it looks like in Home Assistant
+
+<p><img src="docs/images/readme/en/shot_overview.png" alt="Overview in the Marstek Modbus Suite (example with four packs)" width="100%"></p>
+<p align="center"><sub>Overview in the Marstek Modbus Suite (example with four packs)</sub></p>
+<p><img src="docs/images/readme/en/shot_cells.png" alt="Cell voltages per pack (example with four packs)" width="100%"></p>
+<p align="center"><sub>Cell voltages per pack (example with four packs)</sub></p>
+<p><img src="docs/images/readme/en/shot_control.png" alt="Control from Home Assistant, the fields of the custom firmware are marked" width="100%"></p>
+<p align="center"><sub>Control from Home Assistant, the fields of the custom firmware are marked</sub></p>
+
+## Three steps
+
+<p><img src="docs/images/readme/en/steps.svg" alt="Load the original files, build on the patch page, flash BMS, Control and Micro" width="100%"></p>
+
+The same input always gives the same output, your files never leave the browser. The original files are in the
+[firmware archive](https://github.com/sphings79/marstek-firmware-archiv), flashing is done with [Marstek BLE Control](https://sphings-dev.de/marstek/control/), always all three parts in the order
+**BMS → Control → Micro**. All battery packs need the same BMS version. Going back to the original works the same way,
+it does not bring the warranty back.
 
 | Component | Original version needed | Becomes |
 |---|---|---|
@@ -119,51 +134,38 @@ bytes and checks the result again. The same input always gives the same output. 
 | Control | 149 | 903 |
 | Micro | 116 | 803 |
 
-The original files are available in the
-[Marstek firmware archive](https://github.com/sphings79/marstek-firmware-archiv) (model `VNSD-0`).
+## What you need
 
-This project is **for the Venus D (VNSD) only**. Do not flash these files to a Venus A, C or E.
+- A Marstek Venus D (VNSD). Do **not** flash a Venus A, C or E.
+- [Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 or newer
+- The battery on a LAN cable
+- **Several clients?** The [Modbus proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy) holds the only connection to the battery. It remembers the answers and serves most reads of all clients from its cache, so the battery is not flooded with requests.
 
-## Which order do I have to flash in?
+## Please read first
 
-**All three parts must be installed**, in exactly this order:
+> [!CAUTION]
+> **Fire hazard with a lot of PV power.** 2800 W are set by default (Modbus register 48008). Raising it (up to 4000 W)
+> is at your own risk: with surplus feed-in and the full 4000 W of PV, currents of about **75 A** are possible.
+> **This is untested.** It is not known whether the hardware is designed for it. Damage can occur, and there is a
+> potential fire hazard.
 
-**1. BMS → 2. Control → 3. Micro**
+- Not a Marstek project, neither supported nor endorsed.
+- A wrong or interrupted flash can leave the device unusable.
+- Not yet proven on a real device are, for example, the higher grid frequency with a generator and the balancing of empty packs.
 
-With several battery packs, every pack needs the same BMS version. Charging and discharging may be blocked while the
-versions differ.
+## More details
 
-Flashing is done over Bluetooth with [Marstek BLE Control](https://sphings-dev.de/marstek/control/) in Chrome, Edge or
-Bluefy ([source](https://github.com/sphings79/marstek-ble-control)).
+[All changes in detail, measurements and FAQ](docs/DETAILS.md) · [Registers, fixes and stored settings](docs/REGISTERS.md) · [Changelog](CHANGELOG.md)
 
-## How do I get back to the original firmware?
-
-Flash the original files from the [firmware archive](https://github.com/sphings79/marstek-firmware-archiv) the same
-way and in the same order: **BMS → Control → Micro**. Getting the original firmware back does not give you the
-warranty back.
-
-## What do I need in Home Assistant?
-
-- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 or newer** to use all functions.
-- The battery connected by **LAN cable**.
-- **More than one connection to the battery**, for example two Home Assistant integrations? Use the
-  [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). It lets several
-  clients share one battery and answers most reads from its cache.
-
-## FAQ
-
-**Does the Marstek app still work?** Everything that needs the cloud does not. Bluetooth remains.
-
-**Do I still get firmware updates from Marstek?** No. Installing an original update removes the changes.
-
-**Is the firmware stable?** The versions 903, 803 and 703 are new. Parts of them have not been proven on a real device yet, for
-example the higher grid frequency with a generator and the balancing of empty packs. There is no guarantee.
-
-**May I use it commercially?** No. See the license.
+<p align="center">Please leave a star if the project helps you.</p>
+<p align="center">
+  <a href="https://sphings79.github.io/marstek-venus-d-custom-firmware/"><img src="docs/images/readme/en/btn_build.svg" width="260" alt="Build firmware"></a>
+  <a href="https://github.com/sphings79/marstek-venus-d-custom-firmware"><img src="docs/images/readme/en/btn_star.svg" width="260" alt="Star on GitHub"></a>
+</p>
 
 ## Support
 
-If the project helps you, a star on GitHub is appreciated, and you can
+If the project helps you, a [star on GitHub](https://github.com/sphings79/marstek-venus-d-custom-firmware) is appreciated, and you can
 [buy me a coffee](https://buymeacoffee.com/sphings).
 
 <a href="https://buymeacoffee.com/sphings"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-sphings-FFC107?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
@@ -173,6 +175,9 @@ If the project helps you, a star on GitHub is appreciated, and you can
 [PolyForm Noncommercial 1.0.0](LICENSE.md): free for private and other non-commercial use, **no commercial use**.
 The license covers the work in this repository only. The firmware itself belongs to its manufacturer and is not part
 of it. "Marstek" and "Venus" are trademarks of their respective owner and are used only to describe the hardware.
+
+<sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · local control · without cloud ·
+battery storage · solar storage · balcony power plant · surplus feed-in · depth of discharge</sub>
 
 <sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · local control · without cloud ·
 battery storage · solar storage · balcony power plant · surplus feed-in · depth of discharge</sub>
