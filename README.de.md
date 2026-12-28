@@ -180,6 +180,3 @@ der Hardware.
 
 <sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · lokale steuerung · ohne cloud ·
 batteriespeicher · solarspeicher · balkonkraftwerk · überschusseinspeisung · entladetiefe</sub>
-
-<sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · lokale steuerung · ohne cloud ·
-batteriespeicher · solarspeicher · balkonkraftwerk · überschusseinspeisung · entladetiefe</sub>

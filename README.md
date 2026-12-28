@@ -178,6 +178,3 @@ of it. "Marstek" and "Venus" are trademarks of their respective owner and are us
 
 <sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · local control · without cloud ·
 battery storage · solar storage · balcony power plant · surplus feed-in · depth of discharge</sub>
-
-<sub>marstek venus d · vnsd · custom firmware · home assistant · modbus tcp · local control · without cloud ·
-battery storage · solar storage · balcony power plant · surplus feed-in · depth of discharge</sub>
