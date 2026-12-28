@@ -144,7 +144,6 @@ warranty back.
 ## What do I need in Home Assistant?
 
 - **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 or newer** to use all functions.
-  4.3.0 is currently a beta.
 - The battery connected by **LAN cable**.
 - **More than one connection to the battery**, for example two Home Assistant integrations? Use the
   [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). It lets several

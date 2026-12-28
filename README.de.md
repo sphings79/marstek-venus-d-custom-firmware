@@ -145,7 +145,7 @@ und in derselben Reihenfolge flashen: **BMS → Control → Micro**. Die Garanti
 ## Was brauche ich in Home Assistant?
 
 - **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 oder neuer**, um alle Funktionen
-  zu nutzen. 4.3.0 ist derzeit eine Beta.
+  zu nutzen.
 - Den Speicher per **LAN-Kabel** angeschlossen.
 - **Mehr als eine Verbindung zum Speicher**, zum Beispiel zwei Home-Assistant-Integrationen? Dafür gibt es den
   [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). Er teilt einen
