@@ -22,6 +22,14 @@
 | 48016 | read/write | Percentage points above the floor at which discharging is allowed again | 2-20 (default 5) | yes |
 | 48017 | read/write | Calibration charge: write 1 start, 0 stop; read = status | | no |
 | 48018 | read/write | Charge power of the calibration charge in watts | 800-2500 (default 1000) | yes |
+| 48019 | read/write | Balancing hold at the end of a calibration charge: power at the battery in watts | 0 (off) or 50-200 | yes |
+| 48020 | read/write | Charge limit per pack in percent | 50-100 (100 = off) | yes |
+| 48021 | read/write | Percentage points below the limit at which a pack charges again | 2-20 (default 5) | yes |
+| 48022 | read/write | Grid-independent charge source: nothing is fed into the grid plug. Can only be switched off without grid | 0-1 | yes |
+| 48023 | read/write | Charge power of the grid-independent charge source in watts | 0-2500 | no |
+| 48024 | read/write | Packs of the next calibration charge, bit 0 = pack 1 | 0 (all) - 127 | no |
+| 48025 | read/write | Balancing of empty, resting packs (experimental) | 0-1 (default 0) | yes |
+| 43100-43129 | read/write | Schedules of the original firmware | | yes |
 
 ## New registers: read-only values
 
@@ -38,6 +46,9 @@
 | 20034-20036 | MPPT error, warning, active channel |
 | 20037-20042 | Inverter controller error codes, error words of pack 1 |
 | 20043-20044 | Raw work mode and raw power command (tells the RS485 control mode apart) |
+| 20045 | Balancing per pack, bit 0 = pack 1 |
+| 20046-20059 | Days and charge cycles since each pack was last full |
+| 20900-20915 | Identification block: project, build, model, stock version, feature bits |
 | 20100-20671 | Mirror block: all values the Modbus Suite reads, in three contiguous blocks (20100-20167, 20200-20418, 20600-20671), so 3 requests replace about 37 |
 
 ## Fixed registers of the original firmware
@@ -67,12 +78,18 @@
 
 | Address | Content |
 |---|---|
+| 0x302-0x33D | Modbus schedules (43100) |
+| 0x3C0, 0x3D0 | Day and cycle count of the last full charge per pack |
+| 0x3DC | Balancing of empty packs (48025) |
+| 0x3E0 | Grid-independent charge source (48022) |
+| 0x3E4, 0x3E8 | Charge limit and restart offset (48021, 48020) |
+| 0x3EC | Balancing hold power (48019) |
 | 0x3F0 | PV power limit (48008) |
 | 0x3F4 | Release offset of the discharge lock (48016) |
 | 0x3F8 | Calibration charge power (48018) |
 | 0x3FC | RS485 control mode is on (42000) |
 
-A factory reset does not erase these four cells. The control mode mark is cleared on a factory reset anyway. The
+A factory reset does not erase the cells 0x3F0-0x3FC. The control mode mark is cleared on a factory reset anyway. The
 commanded power and direction (42010, 42020, 42021) are **not** stored: after a restart the battery is in control mode
 with standby until your system writes again.
 

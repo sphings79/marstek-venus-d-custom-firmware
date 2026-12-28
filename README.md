@@ -24,7 +24,7 @@ Modbus on the LAN port.**
 
 [What changes?](#what-does-the-custom-firmware-change) · [Surplus feed-in warning](#warning-surplus-feed-in-with-a-lot-of-pv-power) ·
 [How it works](#how-does-it-work) · [Installation order](#which-order-do-i-have-to-flash-in) ·
-[Back to original](#how-do-i-get-back-to-the-original-firmware) · [Home Assistant](#what-do-i-need-in-home-assistant) · [FAQ](#faq)
+[Back to original](#how-do-i-get-back-to-the-original-firmware) · [Home Assistant](#what-do-i-need-in-home-assistant) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
 
 ## What does the custom firmware change?
 
@@ -38,6 +38,11 @@ Modbus on the LAN port.**
 - A calibration charge that fills one pack after the other to 100 %.
 - The RS485 control mode survives a restart.
 - Many additional Modbus registers, faster Modbus TCP and a compact mirror block for fast polling.
+- A charge limit per pack, and the days and cycles since each pack was last full.
+- Choice of the packs for a calibration charge, with an optional balancing hold at the end.
+- A grid-independent charge source: while on, nothing is fed into the grid plug.
+- The Modbus schedules survive a restart.
+- An identification block (20900) that tells software which features the firmware has.
 - Fixes for several faults of the original firmware, among them requests that hung or dropped the Modbus connection.
 
 **BMS (in every battery pack)**
@@ -51,11 +56,14 @@ Modbus on the LAN port.**
 - At the end of a discharge the state of charge is led gradually towards 5 % from a cell voltage of 2.90 V on, instead
   of staying high and then jumping several percent.
 - Thresholds matched to the 5 % floor, and support for the calibration charge.
+- The high cells are balanced on after a full charge.
+- Experimental, off by default: balancing of empty, resting packs (48025). Its effect has not been shown yet.
 
 **Micro (the inverter board)**
 
 - The discharge floor applies no matter whether the backup output is on or off.
 - Fixes for multi-pack operation and for the calibration.
+- With the grid-independent charge source on, the accepted grid frequency reaches 53 Hz (for generators).
 
 All new and fixed registers, the fixed bugs and what is stored in the EEPROM:
 **[Modbus registers, fixes and stored settings](docs/REGISTERS.md)**.
@@ -106,9 +114,9 @@ bytes and checks the result again. The same input always gives the same output. 
 
 | Component | Original version needed | Becomes |
 |---|---|---|
-| BMS | 118 | 702 |
-| Control | 149 | 902 |
-| Micro | 116 | 802 |
+| BMS | 118 | 703 |
+| Control | 149 | 903 |
+| Micro | 116 | 803 |
 
 The original files are available in the
 [Marstek firmware archive](https://github.com/sphings79/marstek-firmware-archiv) (model `VNSD-0`).
@@ -135,8 +143,8 @@ warranty back.
 
 ## What do I need in Home Assistant?
 
-- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.1.x or newer** to use all functions.
-  4.1 is currently a beta.
+- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 or newer** to use all functions.
+  4.3.0 is currently a beta.
 - The battery connected by **LAN cable**.
 - **More than one connection to the battery**, for example two Home Assistant integrations? Use the
   [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). It lets several
@@ -148,8 +156,8 @@ warranty back.
 
 **Do I still get firmware updates from Marstek?** No. Installing an original update removes the changes.
 
-**Is the firmware stable?** The versions 902, 802 and 702 are new. Parts of them have only been tested in the
-emulator so far, for example the gliding of the state of charge display. There is no guarantee.
+**Is the firmware stable?** The versions 903, 803 and 703 are new. Parts of them have not been proven on a real device yet, for
+example the higher grid frequency with a generator and the balancing of empty packs. There is no guarantee.
 
 **May I use it commercially?** No. See the license.
 

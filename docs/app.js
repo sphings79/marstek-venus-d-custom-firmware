@@ -8,7 +8,7 @@ const COUNTER = "https://sphings-dev.de/counter/github/venus-d-firmware/";
 const TEXT = {
   de: {
     title: "Custom-Firmware erzeugen",
-    intro: "Diese Seite erzeugt aus den Original-Firmwaredateien deines Venus D (VNSD) die Custom-Firmware: BMS 702, Control 902, Micro 802. Alles passiert in deinem Browser, deine Dateien werden nirgendwohin übertragen.",
+    intro: "Diese Seite erzeugt aus den Original-Firmwaredateien deines Venus D (VNSD) die Custom-Firmware: BMS 703, Control 903, Micro 803. Alles passiert in deinem Browser, deine Dateien werden nirgendwohin übertragen.",
     noticeTitle: "Bitte vorher lesen",
     notices: [
       "Kein Bezug zu Marstek. Das ist ein privates Projekt, vom Hersteller weder unterstützt noch freigegeben.",
@@ -42,9 +42,9 @@ const TEXT = {
     flash: [
       "Alle drei Dateien herunterladen, bevor du anfängst.",
       "Per Bluetooth flashen, zum Beispiel mit Marstek BLE Control in Chrome, Edge oder Bluefy.",
-      "Zuerst BMS 702. Solange die Packs verschiedene Versionen haben, können Laden und Entladen blockiert sein.",
-      "Dann Control 902.",
-      "Zuletzt Micro 802."
+      "Zuerst BMS 703. Solange die Packs verschiedene Versionen haben, können Laden und Entladen blockiert sein.",
+      "Dann Control 903.",
+      "Zuletzt Micro 803."
     ],
     back: "Zurück zum Original: die Originaldateien auf demselben Weg und in derselben Reihenfolge flashen. Eine erloschene Garantie kommt damit nicht zurück.",
     privacy: "Gezählt werden anonym die Seitenaufrufe und wie oft eine Firmwaredatei erzeugt wurde, ohne Cookies, auf meinem eigenen Server sphings-dev.de. Dabei verarbeitet der Server wie jeder Webserver deine IP-Adresse und Browserkennung; der Zähler speichert keine IP-Adressen. Deine Dateien werden nicht übertragen.",
@@ -52,7 +52,7 @@ const TEXT = {
   },
   en: {
     title: "Build the custom firmware",
-    intro: "This page turns the original firmware files of your Venus D (VNSD) into the custom firmware: BMS 702, Control 902, Micro 802. Everything happens in your browser, your files are not sent anywhere.",
+    intro: "This page turns the original firmware files of your Venus D (VNSD) into the custom firmware: BMS 703, Control 903, Micro 803. Everything happens in your browser, your files are not sent anywhere.",
     noticeTitle: "Read this first",
     notices: [
       "Not affiliated with Marstek. This is a private project, neither supported nor approved by the manufacturer.",
@@ -86,9 +86,9 @@ const TEXT = {
     flash: [
       "Download all three files before you start.",
       "Flash over Bluetooth, for example with Marstek BLE Control in Chrome, Edge or Bluefy.",
-      "BMS 702 first. While the packs have different versions, charging and discharging can be blocked.",
-      "Then Control 902.",
-      "Micro 802 last."
+      "BMS 703 first. While the packs have different versions, charging and discharging can be blocked.",
+      "Then Control 903.",
+      "Micro 803 last."
     ],
     back: "Back to the original: flash the original files the same way and in the same order. A voided warranty does not come back.",
     privacy: "Page visits and the number of created firmware files are counted anonymously, without cookies, on my own server sphings-dev.de. Like any web server it processes your IP address and browser identification; the counter does not store IP addresses. Your files are not transmitted.",

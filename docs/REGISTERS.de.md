@@ -22,6 +22,14 @@
 | 48016 | lesen/schreiben | Prozentpunkte über der Untergrenze, ab denen wieder entladen wird | 2-20 (Standard 5) | ja |
 | 48017 | lesen/schreiben | Kalibrierungsladung: 1 Start, 0 Stopp; Lesen = Status | | nein |
 | 48018 | lesen/schreiben | Ladeleistung der Kalibrierungsladung in Watt | 800-2500 (Standard 1000) | ja |
+| 48019 | lesen/schreiben | Haltephase am Ende der Kalibrierungsladung: Leistung am Akku in Watt | 0 (aus) oder 50-200 | ja |
+| 48020 | lesen/schreiben | Ladegrenze je Pack in Prozent | 50-100 (100 = aus) | ja |
+| 48021 | lesen/schreiben | Prozentpunkte unter der Grenze, ab denen ein Pack wieder lädt | 2-20 (Vorgabe 5) | ja |
+| 48022 | lesen/schreiben | Netzunabhängige Ladequelle: nichts wird in den Netzstecker eingespeist. Ausschalten nur ohne Netz | 0-1 | ja |
+| 48023 | lesen/schreiben | Ladeleistung der netzunabhängigen Ladequelle in Watt | 0-2500 | nein |
+| 48024 | lesen/schreiben | Packs der nächsten Kalibrierungsladung, Bit 0 = Pack 1 | 0 (alle) - 127 | nein |
+| 48025 | lesen/schreiben | Balancing bei leeren, ruhenden Packs (experimentell) | 0-1 (Vorgabe 0) | ja |
+| 43100-43129 | lesen/schreiben | Zeitpläne der Original-Firmware | | ja |
 
 ## Neue Register: nur lesen
 
@@ -38,6 +46,9 @@
 | 20034-20036 | MPPT-Fehler, -Warnung, aktiver Kanal |
 | 20037-20042 | Fehlercodes des Wechselrichter-Controllers, Fehlerworte von Pack 1 |
 | 20043-20044 | Betriebsart und Leistungskommando als Rohwert (macht die RS485-Steuerung erkennbar) |
+| 20045 | Balancing je Pack, Bit 0 = Pack 1 |
+| 20046-20059 | Tage und Ladezyklen seit der letzten Vollladung jedes Packs |
+| 20900-20915 | Erkennungsblock: Projekt, Build, Modell, Stock-Version, Merkmals-Bits |
 | 20100-20671 | Spiegelblock: alle Werte, die die Modbus Suite liest, in drei zusammenhängenden Blöcken (20100-20167, 20200-20418, 20600-20671); 3 Anfragen ersetzen etwa 37 |
 
 ## Korrigierte Register der Originalfirmware
@@ -68,12 +79,18 @@
 
 | Adresse | Inhalt |
 |---|---|
+| 0x302-0x33D | Modbus-Zeitpläne (43100) |
+| 0x3C0, 0x3D0 | Tag und Zyklenstand der letzten Vollladung je Pack |
+| 0x3DC | Balancing bei leeren Packs (48025) |
+| 0x3E0 | Netzunabhängige Ladequelle (48022) |
+| 0x3E4, 0x3E8 | Ladegrenze und Wiedereinstieg (48021, 48020) |
+| 0x3EC | Leistung der Haltephase (48019) |
 | 0x3F0 | PV-Obergrenze (48008) |
 | 0x3F4 | Freigabe-Abstand der Entladesperre (48016) |
 | 0x3F8 | Ladeleistung der Kalibrierung (48018) |
 | 0x3FC | RS485-Steuerung ist eingeschaltet (42000) |
 
-Ein Werksreset löscht diese vier Zellen nicht. Die Markierung der Steuerung wird beim Werksreset trotzdem
+Ein Werksreset löscht die Zellen 0x3F0-0x3FC nicht. Die Markierung der Steuerung wird beim Werksreset trotzdem
 zurückgesetzt. Kommandierte Richtung und Leistung (42010, 42020, 42021) werden **nicht** gespeichert: Nach einem
 Neustart steht der Speicher in der Steuerung auf Standby, bis dein System neu schreibt.
 

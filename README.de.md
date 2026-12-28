@@ -24,7 +24,7 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 
 [Was ändert sich?](#was-ändert-die-custom-firmware) · [Warnung Überschusseinspeisung](#warnung-überschusseinspeisung-bei-viel-pv-leistung) ·
 [Funktionsweise](#wie-funktioniert-es) · [Reihenfolge](#in-welcher-reihenfolge-wird-geflasht) ·
-[Zurück zum Original](#wie-komme-ich-zur-original-firmware-zurück) · [Home Assistant](#was-brauche-ich-in-home-assistant) · [FAQ](#faq)
+[Zurück zum Original](#wie-komme-ich-zur-original-firmware-zurück) · [Home Assistant](#was-brauche-ich-in-home-assistant) · [FAQ](#faq) · [Änderungsprotokoll](CHANGELOG.de.md)
 
 ## Was ändert die Custom-Firmware?
 
@@ -38,6 +38,11 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 - Kalibrierungsladung, die ein Pack nach dem anderen auf 100 % lädt.
 - Der RS485-Steuermodus übersteht einen Neustart.
 - Viele zusätzliche Modbus-Register, schnelleres Modbus TCP und ein kompakter Spiegelblock für schnelles Abfragen.
+- Ladegrenze je Pack sowie Tage und Zyklen seit der letzten Vollladung jedes Packs.
+- Auswahl der Packs für die Kalibrierungsladung, mit optionaler Haltephase zum Balancieren am Ende.
+- Netzunabhängige Ladequelle: Solange sie ein ist, wird nichts in den Netzstecker eingespeist.
+- Die Modbus-Zeitpläne bleiben nach einem Neustart erhalten.
+- Ein Erkennungsblock (20900), der Software sagt, welche Funktionen die Firmware hat.
 - Mehrere Fehler der Original-Firmware behoben, darunter Abfragen, die die Modbus-Verbindung hängen ließen oder
   beendeten.
 
@@ -52,11 +57,14 @@ Home Assistant und Modbus über den LAN-Anschluss.**
 - Am Ende der Entladung wird der Ladestand ab 2,90 V Zellspannung allmählich Richtung 5 % geführt, statt lange stehen
   zu bleiben und dann um mehrere Prozent zu springen.
 - Schwellen an die 5 % Rest angepasst, Unterstützung für die Kalibrierungsladung.
+- Die hohen Zellen werden nach einer Vollladung weiter balanciert.
+- Experimentell, Vorgabe aus: Balancing bei leeren, ruhenden Packs (48025). Eine Wirkung ist noch nicht belegt.
 
 **Micro (Wechselrichterplatine)**
 
 - Die Entladegrenze gilt unabhängig davon, ob der Backup-Ausgang ein- oder ausgeschaltet ist.
 - Fehlerbehebungen für den Betrieb mit mehreren Packs und für die Kalibrierung.
+- Mit der netzunabhängigen Ladequelle werden bis 53 Hz Netzfrequenz akzeptiert (für Generatoren).
 
 Alle neuen und korrigierten Register, die behobenen Fehler und was ins EEPROM geschrieben wird:
 **[Modbus-Register, Fehlerbehebungen und gespeicherte Einstellungen](docs/REGISTERS.de.md)**.
@@ -108,9 +116,9 @@ Bytes und prüft das Ergebnis erneut. Gleiche Eingabe ergibt immer die gleiche A
 
 | Komponente | Benötigte Originalversion | Wird zu |
 |---|---|---|
-| BMS | 118 | 702 |
-| Control | 149 | 902 |
-| Micro | 116 | 802 |
+| BMS | 118 | 703 |
+| Control | 149 | 903 |
+| Micro | 116 | 803 |
 
 Die Originaldateien gibt es im
 [Marstek-Firmware-Archiv](https://github.com/sphings79/marstek-firmware-archiv) (Modell `VNSD-0`).
@@ -136,8 +144,8 @@ und in derselben Reihenfolge flashen: **BMS → Control → Micro**. Die Garanti
 
 ## Was brauche ich in Home Assistant?
 
-- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.1.x oder neuer**, um alle Funktionen
-  zu nutzen. 4.1 ist derzeit eine Beta.
+- **[Marstek Modbus Suite](https://github.com/sphings79/marstek-modbus-suite) 4.3.0 oder neuer**, um alle Funktionen
+  zu nutzen. 4.3.0 ist derzeit eine Beta.
 - Den Speicher per **LAN-Kabel** angeschlossen.
 - **Mehr als eine Verbindung zum Speicher**, zum Beispiel zwei Home-Assistant-Integrationen? Dafür gibt es den
   [Marstek Custom FW Modbus Proxy](https://github.com/sphings79/marstek-custom-fw-modbus-proxy). Er teilt einen
@@ -149,8 +157,8 @@ und in derselben Reihenfolge flashen: **BMS → Control → Micro**. Die Garanti
 
 **Bekomme ich noch Firmware-Updates von Marstek?** Nein. Ein Original-Update entfernt die Änderungen.
 
-**Ist die Firmware stabil?** Die Versionen 902, 802 und 702 sind neu. Einiges davon ist bisher nur im Emulator
-getestet, zum Beispiel das Gleiten der Ladestandsanzeige. Es gibt keine Garantie.
+**Ist die Firmware stabil?** Die Versionen 903, 803 und 703 sind neu. Teile davon sind am Gerät noch nicht belegt, zum
+Beispiel die höhere Netzfrequenz am Generator und das Balancing leerer Packs. Es gibt keine Garantie.
 
 **Darf ich sie gewerblich einsetzen?** Nein. Siehe Lizenz.
 
