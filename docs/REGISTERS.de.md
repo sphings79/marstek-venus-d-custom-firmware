@@ -25,7 +25,7 @@
 | 48019 | lesen/schreiben | Haltephase am Ende der Kalibrierungsladung: Leistung am Akku in Watt | 0 (aus) oder 50-200 | ja |
 | 48020 | lesen/schreiben | Ladegrenze je Pack in Prozent | 50-100 (100 = aus) | ja |
 | 48021 | lesen/schreiben | Prozentpunkte unter der Grenze, ab denen ein Pack wieder lädt | 2-20 (Vorgabe 5) | ja |
-| 48022 | lesen/schreiben | Netzunabhängige Ladequelle: nichts wird in den Netzstecker eingespeist. Ausschalten nur ohne Netz | 0-1 | ja |
+| 48022 | lesen/schreiben | Netzunabhängige Ladequelle: nichts wird in den Netzstecker eingespeist. Ein- und Ausschalten nur ohne Netz | 0-1 | ja |
 | 48023 | lesen/schreiben | Ladeleistung der netzunabhängigen Ladequelle in Watt | 0-2500 | nein |
 | 48024 | lesen/schreiben | Packs der nächsten Kalibrierungsladung, Bit 0 = Pack 1 | 0 (alle) - 127 | nein |
 | 48025 | lesen/schreiben | Balancing bei leeren, ruhenden Packs (experimentell) | 0-1 (Vorgabe 0) | ja |

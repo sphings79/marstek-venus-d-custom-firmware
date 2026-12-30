@@ -47,7 +47,7 @@ const TEXT = {
       "Zuletzt Micro 803."
     ],
     back: "Zurück zum Original: die Originaldateien auf demselben Weg und in derselben Reihenfolge flashen. Eine erloschene Garantie kommt damit nicht zurück.",
-    privacy: "Gezählt werden anonym die Seitenaufrufe und wie oft eine Firmwaredatei erzeugt wurde, ohne Cookies, auf meinem eigenen Server sphings-dev.de. Dabei verarbeitet der Server wie jeder Webserver deine IP-Adresse und Browserkennung; der Zähler speichert keine IP-Adressen. Deine Dateien werden nicht übertragen.",
+    privacy: "Gezählt werden anonym die Seitenaufrufe und wie oft welche Firmwareversion erzeugt wurde, ohne Cookies, auf meinem eigenen Server sphings-dev.de. Dabei verarbeitet der Server wie jeder Webserver deine IP-Adresse und Browserkennung; der Zähler speichert keine IP-Adressen. Deine Dateien werden nicht übertragen.",
     trademark: "„Marstek“ und „Venus“ sind Marken ihres Inhabers und dienen nur zur Beschreibung der Hardware."
   },
   en: {
@@ -91,7 +91,7 @@ const TEXT = {
       "Micro 803 last."
     ],
     back: "Back to the original: flash the original files the same way and in the same order. A voided warranty does not come back.",
-    privacy: "Page visits and the number of created firmware files are counted anonymously, without cookies, on my own server sphings-dev.de. Like any web server it processes your IP address and browser identification; the counter does not store IP addresses. Your files are not transmitted.",
+    privacy: "Page visits and the number of created firmware files per version are counted anonymously, without cookies, on my own server sphings-dev.de. Like any web server it processes your IP address and browser identification; the counter does not store IP addresses. Your files are not transmitted.",
     trademark: "\"Marstek\" and \"Venus\" are trademarks of their owner and are used only to describe the hardware."
   }
 };
@@ -204,7 +204,7 @@ async function handleFile(file) {
   if (await sha256(result) !== patch.sha256) return ["error", "failed", file.name];
   if (built.has(patch.component)) URL.revokeObjectURL(built.get(patch.component));
   built.set(patch.component, URL.createObjectURL(new Blob([result], { type: "application/octet-stream" })));
-  count(`created-${patch.component.toLowerCase()}`);
+  count(`created-${patch.component.toLowerCase()}-${patch.version}`);
   return ["ok", "done", file.name, patch.component, patch.version];
 }
 

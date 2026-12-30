@@ -25,7 +25,7 @@
 | 48019 | read/write | Balancing hold at the end of a calibration charge: power at the battery in watts | 0 (off) or 50-200 | yes |
 | 48020 | read/write | Charge limit per pack in percent | 50-100 (100 = off) | yes |
 | 48021 | read/write | Percentage points below the limit at which a pack charges again | 2-20 (default 5) | yes |
-| 48022 | read/write | Grid-independent charge source: nothing is fed into the grid plug. Can only be switched off without grid | 0-1 | yes |
+| 48022 | read/write | Grid-independent charge source: nothing is fed into the grid plug. Can only be switched on or off without grid | 0-1 | yes |
 | 48023 | read/write | Charge power of the grid-independent charge source in watts | 0-2500 | no |
 | 48024 | read/write | Packs of the next calibration charge, bit 0 = pack 1 | 0 (all) - 127 | no |
 | 48025 | read/write | Balancing of empty, resting packs (experimental) | 0-1 (default 0) | yes |

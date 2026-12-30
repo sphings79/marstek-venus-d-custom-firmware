@@ -17,6 +17,7 @@
 - Ladegrenze je Pack sowie Tage und Zyklen seit der letzten Vollladung jedes Packs.
 - Auswahl der Packs für die Kalibrierungsladung, mit optionaler Haltephase zum Balancieren am Ende.
 - Netzunabhängige Ladequelle: Solange sie ein ist, wird nichts in den Netzstecker eingespeist.
+  Ein- und ausschalten lässt sie sich nur ohne Netz am Stecker.
 - Die Modbus-Zeitpläne bleiben nach einem Neustart erhalten.
 - Ein Erkennungsblock (20900), der Software sagt, welche Funktionen die Firmware hat.
 - Mehrere Fehler der Original-Firmware behoben, darunter Abfragen, die die Modbus-Verbindung hängen ließen oder

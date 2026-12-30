@@ -17,6 +17,7 @@
 - A charge limit per pack, and the days and cycles since each pack was last full.
 - Choice of the packs for a calibration charge, with an optional balancing hold at the end.
 - A grid-independent charge source: while on, nothing is fed into the grid plug.
+  It can only be switched on or off without grid at the plug.
 - The Modbus schedules survive a restart.
 - An identification block (20900) that tells software which features the firmware has.
 - Fixes for several faults of the original firmware, among them requests that hung or dropped the Modbus connection.

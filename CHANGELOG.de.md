@@ -8,6 +8,9 @@ Die drei Teile gehören zusammen. Erst BMS flashen, dann Control, dann Micro. Ne
 
 ### Control 903
 
+- **Geändert am 30.12.2026:** Die netzunabhängige Ladequelle (48022) lässt sich nur noch ohne Netz am Stecker
+  einschalten (sonst Exception 6), wie bisher schon beim Ausschalten. 903 wurde dafür neu gebaut: Wer sie früher
+  erzeugt hat, erzeugt und flasht die Control neu.
 - Die PV-Leistung ist ab Werk auf 2800 W begrenzt (48008, bis 4000 W einstellbar). Ein selbst geschriebener Wert bleibt
   erhalten. 903 wurde dafür neu gebaut: Wer die erste 903 geflasht hat, hat weiter 4000 W als Standard und flasht die
   Control neu oder schreibt 48008 = 2800.

@@ -8,6 +8,9 @@ The three parts belong together. Flash BMS, then Control, then Micro. Newest ver
 
 ### Control 903
 
+- **Changed on 30 December 2026:** the grid-independent charge source (48022) can only be switched on without grid at
+  the plug (exception 6 otherwise), as was already the case for switching it off. 903 was rebuilt for this: if you
+  built it earlier, build and flash the Control again.
 - The PV power is limited to 2800 W by default (48008, adjustable up to 4000 W). A value you have written yourself is
   kept. 903 was rebuilt for this: if you flashed the first 903, your default is still 4000 W; flash the Control again
   or write 48008 = 2800.
